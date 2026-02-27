@@ -1,17 +1,17 @@
-import { Github, Linkedin, Twitter, Instagram, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Twitter, Instagram } from "lucide-react";
 
 export const personalInfo = {
   name: "Magdy Mohammed",
   role: "Front End Developer",
-  bio: "Passionate Front End Developer with 5+ years of experience building modern, responsive web applications. I specialize in React, Vue.js, and Next.js ecosystems, turning complex designs into pixel-perfect, performant user interfaces. Committed to clean code, accessibility, and delivering exceptional user experiences.",
+  bio: "I am Mid-level Front End Developer able to build a Web presence from the ground up - from concept, navigation, layout and programming. Skilled at writing well-designed, testable and efficient code using current best practices in Web development. Fast learner, hard worker and team player who is proficient in an array of scripting languages and multimedia Web tools. I have excellent design & coding skills, as well as an ability to convert requirements into exciting online applications.",
   social: {
     github: "https://github.com/magdy-mohammed",
     linkedin: "https://linkedin.com/in/magdy-mohammed",
     twitter: "https://twitter.com/magdy_dev",
     instagram: "https://instagram.com/magdy_dev",
   },
-  cvUrl: "#",
-  email: "magdy@example.com",
+  cvUrl: "https://www.mediafire.com/file/asv2qa99c1r0lm9/Magdy_Mohammed_Abd_El-hamid_CV.pdf/file",
+  hireUrl: "https://mostaql.com/u/Magdy_Mo10",
 };
 
 export const navLinks = [
@@ -22,13 +22,8 @@ export const navLinks = [
   { label: "Projects", href: "#projects" },
 ];
 
-export interface Skill {
-  name: string;
-  icon?: string;
-}
-
 export const skillsData = {
-  frameworks: [
+  languages: [
     "HTML", "CSS", "JavaScript", "Bootstrap", "Pug", "SASS",
     "React", "Formik", "Tailwind CSS", "Redux", "Storybook",
     "React Table", "Styled Components", "Material UI",
@@ -98,38 +93,38 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     title: "Bright Template",
-    url: "https://magdy-mohammed.github.io/Bright-Template/",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+    url: "https://bright-nine.vercel.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/Bright.49f1fce7.PNG",
   },
   {
     title: "Educational Template",
-    url: "https://magdy-mohammed.github.io/Educational-Template/",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=400&fit=crop",
+    url: "https://educational-template.vercel.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/Education.9f834384.PNG",
   },
   {
     title: "Event Template",
-    url: "https://magdy-mohammed.github.io/Event-Template/",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop",
+    url: "https://events-template.vercel.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/NewEvent.85e20dd7.PNG",
   },
   {
     title: "Tailwind Template",
-    url: "https://magdy-mohammed.github.io/Tailwind-Template/",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop",
+    url: "https://tailwind-react-template.vercel.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/Tailwind.ea8ab441.PNG",
   },
   {
     title: "Conference Template",
-    url: "https://magdy-mohammed.github.io/Conference-Template/",
-    image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&h=400&fit=crop",
+    url: "https://application-on-bootstrap-4.vercel.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/TheEvent.d917dc0a.PNG",
   },
   {
     title: "React Countries API",
-    url: "https://magdy-mohammed.github.io/React-Countries-API/",
-    image: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600&h=400&fit=crop",
+    url: "https://621d5b2171ee2e52b98616d9--competent-lichterman-f484dd.netlify.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/countries.8121080f.PNG",
   },
   {
     title: "TailwindCSS App",
-    url: "https://magdy-mohammed.github.io/TailwindCss-App/",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop",
+    url: "https://basic-tailwindcss-with-react.vercel.app/",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/tailwindapp.a9469191.png",
   },
 ];
 
