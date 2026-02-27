@@ -8,26 +8,20 @@ const About = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
 
   return (
-    <section id="about" className="py-28 relative overflow-hidden">
-      {/* Decorative element */}
+    <section id="about" className="py-16 sm:py-20 md:py-28 relative overflow-hidden">
       <motion.div
-        className="absolute -right-20 top-1/2 -translate-y-1/2 w-[300px] h-[300px] border border-primary/10 rounded-full"
+        className="absolute -right-20 top-1/2 -translate-y-1/2 w-[200px] md:w-[300px] h-[200px] md:h-[300px] border border-primary/10 rounded-full"
         animate={{ rotate: 360 }}
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
       />
-      <motion.div
-        className="absolute -right-10 top-1/2 -translate-y-1/2 w-[200px] h-[200px] border border-accent/10 rounded-full"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      />
 
-      <div className="container mx-auto px-6" ref={ref}>
+      <div className="container mx-auto px-4 sm:px-6" ref={ref}>
         <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="mb-4"
+            className="mb-3 sm:mb-4"
           >
             <span className="text-primary text-xs font-medium tracking-[0.3em] uppercase">About Me</span>
           </motion.div>
@@ -36,7 +30,7 @@ const About = () => {
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl md:text-5xl font-display font-bold mb-8 leading-tight"
+            className="text-2xl sm:text-3xl md:text-5xl font-display font-bold mb-6 sm:mb-8 leading-tight"
           >
             Crafting digital
             <br />
@@ -47,7 +41,7 @@ const About = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-muted-foreground text-base md:text-lg leading-relaxed mb-10"
+            className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10"
           >
             {personalInfo.bio}
           </motion.p>
@@ -56,7 +50,7 @@ const About = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex gap-3 mb-10"
+            className="flex gap-3 mb-8 sm:mb-10"
           >
             {socialIcons.map(({ icon: Icon, href, label }, i) => (
               <motion.a
@@ -64,7 +58,7 @@ const About = () => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl border border-border/40 bg-card text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
+                className="p-2.5 sm:p-3 rounded-xl border border-border/40 bg-card text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
                 aria-label={label}
                 whileHover={{ y: -4, scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
@@ -72,7 +66,7 @@ const About = () => {
                 animate={inView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 0.6 + i * 0.1, type: "spring" }}
               >
-                <Icon size={20} />
+                <Icon size={18} />
               </motion.a>
             ))}
           </motion.div>
@@ -81,7 +75,7 @@ const About = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4"
           >
             <Button size="lg" className="font-display font-semibold" asChild>
               <a href={personalInfo.cvUrl} target="_blank" rel="noopener noreferrer">
