@@ -30,9 +30,9 @@ const ExperiencePage = () => {
 
           <div className="relative max-w-4xl">
             {/* Vertical line */}
-            <div className="absolute start-[15px] sm:start-[19px] top-2 bottom-2 w-px bg-border/40" />
+            <div className="absolute start-[15px] sm:start-[6px] top-2 bottom-2 w-px bg-border/40" />
             <motion.div
-              className="absolute start-[15px] sm:start-[19px] top-2 w-px bg-gradient-to-b from-primary via-accent to-primary"
+              className="absolute start-[5px] sm:start-[6px] top-2 w-px bg-gradient-to-b from-primary via-accent to-primary"
               initial={{ height: 0 }}
               animate={{ height: "100%" }}
               transition={{ duration: 1.5, ease: "easeOut", delay: 0.3 }}
