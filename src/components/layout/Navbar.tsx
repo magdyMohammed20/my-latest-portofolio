@@ -11,8 +11,8 @@ const Navbar = () => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 50);
-      const sections = navLinks.map((l) => l.href.replace("#", ""));
-      for (const id of [...sections].reverse()) {
+      for (const link of [...navLinks].reverse()) {
+        const id = link.href.replace("#", "");
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 120) {
           setActiveSection(id);
@@ -24,83 +24,98 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (href: string) => {
+  const scrollTo = (href: string) => {
     setIsOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass shadow-lg" : "bg-transparent"
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled ? "glass shadow-2xl" : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a
+      <div className="container mx-auto px-6 py-5 flex items-center justify-between">
+        <motion.a
           href="#home"
-          onClick={(e) => { e.preventDefault(); handleClick("#home"); }}
-          className="text-xl font-bold text-gradient"
+          onClick={(e) => { e.preventDefault(); scrollTo("#home"); }}
+          className="text-2xl font-display font-extrabold text-gradient-gold tracking-tight"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
         >
-          Magdy.
-        </a>
+          M.
+        </motion.a>
 
-        {/* Desktop */}
-        <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
+        <ul className="hidden md:flex items-center gap-1">
+          {navLinks.map((link, i) => (
+            <motion.li
+              key={link.href}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 * i + 0.3 }}
+            >
               <a
                 href={link.href}
-                onClick={(e) => { e.preventDefault(); handleClick(link.href); }}
-                className={`text-sm font-medium transition-colors duration-200 hover:text-primary ${
+                onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                   activeSection === link.href.replace("#", "")
                     ? "text-primary"
-                    : "text-muted-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {link.label}
+                {activeSection === link.href.replace("#", "") && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 bg-primary/10 rounded-lg -z-10"
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
               </a>
-            </li>
+            </motion.li>
           ))}
         </ul>
 
-        {/* Mobile toggle */}
-        <button
+        <motion.button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-foreground p-2"
+          whileTap={{ scale: 0.9 }}
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        </motion.button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-border/50"
+            transition={{ duration: 0.3 }}
+            className="md:hidden glass border-t border-border/30 overflow-hidden"
           >
-            <ul className="flex flex-col items-center gap-4 py-6">
-              {navLinks.map((link) => (
-                <li key={link.href}>
+            <ul className="flex flex-col items-center gap-2 py-6">
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                >
                   <a
                     href={link.href}
-                    onClick={(e) => { e.preventDefault(); handleClick(link.href); }}
-                    className={`text-sm font-medium transition-colors hover:text-primary ${
-                      activeSection === link.href.replace("#", "")
-                        ? "text-primary"
-                        : "text-muted-foreground"
+                    onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+                    className={`block px-6 py-2 text-sm font-medium transition-colors ${
+                      activeSection === link.href.replace("#", "") ? "text-primary" : "text-muted-foreground"
                     }`}
                   >
                     {link.label}
                   </a>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </motion.div>
