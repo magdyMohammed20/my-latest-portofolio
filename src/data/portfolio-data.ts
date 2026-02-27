@@ -15,11 +15,11 @@ export const personalInfo = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
+  { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
+  { label: "Skills", path: "/skills" },
+  { label: "Experience", path: "/experience" },
+  { label: "Projects", path: "/projects" },
 ];
 
 export const skillsData = {
