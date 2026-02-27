@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        display: ["Syne", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+        display: ["Outfit", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -47,23 +47,10 @@ export default {
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
-        "spin-slow": { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(360deg)" } },
-        "float": { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-15px)" } },
-        "morph": {
-          "0%,100%": { borderRadius: "60% 40% 30% 70%/60% 30% 70% 40%" },
-          "50%": { borderRadius: "30% 60% 70% 40%/50% 60% 30% 60%" },
-        },
-        "slide-up": { from: { opacity: "0", transform: "translateY(60px)" }, to: { opacity: "1", transform: "translateY(0)" } },
-        "line-grow": { from: { height: "0%" }, to: { height: "100%" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "spin-slow": "spin-slow 20s linear infinite",
-        "float": "float 6s ease-in-out infinite",
-        "morph": "morph 8s ease-in-out infinite",
-        "slide-up": "slide-up 0.6s ease-out forwards",
-        "line-grow": "line-grow 1.5s ease-out forwards",
       },
     },
   },
