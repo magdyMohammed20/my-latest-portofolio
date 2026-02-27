@@ -1,12 +1,23 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { navLinks } from "@/data/portfolio-data";
+import { Menu, X, Sun, Moon, Languages } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
+
+const navKeys = [
+  { key: "nav.home", path: "/" },
+  { key: "nav.about", path: "/about" },
+  { key: "nav.skills", path: "/skills" },
+  { key: "nav.experience", path: "/experience" },
+  { key: "nav.projects", path: "/projects" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { t, lang, setLang } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <motion.nav
@@ -22,7 +33,7 @@ const Navbar = () => {
 
         {/* Desktop */}
         <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map((link, i) => {
+          {navKeys.map((link, i) => {
             const isActive = location.pathname === link.path;
             return (
               <motion.li
@@ -37,7 +48,7 @@ const Navbar = () => {
                     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {link.label}
+                  {t(link.key)}
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
@@ -51,15 +62,49 @@ const Navbar = () => {
           })}
         </ul>
 
-        {/* Mobile toggle */}
-        <motion.button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
-          whileTap={{ scale: 0.9 }}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X size={22} /> : <Menu size={22} />}
-        </motion.button>
+        {/* Controls */}
+        <div className="flex items-center gap-2">
+          {/* Theme toggle */}
+          <motion.button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            whileTap={{ scale: 0.9 }}
+            aria-label="Toggle theme"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={theme}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              </motion.div>
+            </AnimatePresence>
+          </motion.button>
+
+          {/* Language toggle */}
+          <motion.button
+            onClick={() => setLang(lang === "en" ? "ar" : "en")}
+            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center gap-1.5 text-xs font-medium"
+            whileTap={{ scale: 0.9 }}
+            aria-label="Toggle language"
+          >
+            <Languages size={18} />
+            <span className="hidden sm:inline">{lang === "en" ? "عربي" : "EN"}</span>
+          </motion.button>
+
+          {/* Mobile toggle */}
+          <motion.button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
+            whileTap={{ scale: 0.9 }}
+            aria-label="Toggle menu"
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </motion.button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -73,12 +118,12 @@ const Navbar = () => {
             className="md:hidden border-t border-border/30 overflow-hidden bg-background/95 backdrop-blur-xl"
           >
             <ul className="flex flex-col py-4 px-4">
-              {navLinks.map((link, i) => {
+              {navKeys.map((link, i) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <motion.li
                     key={link.path}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: lang === "ar" ? 16 : -16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.04 }}
                   >
@@ -91,7 +136,7 @@ const Navbar = () => {
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                       }`}
                     >
-                      {link.label}
+                      {t(link.key)}
                     </Link>
                   </motion.li>
                 );
