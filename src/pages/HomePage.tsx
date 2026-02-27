@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { personalInfo } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
 import PageTransition from "@/components/layout/PageTransition";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const roles = ["Front End Developer", "React Specialist", "UI Engineer", "Vue.js Developer"];
 
@@ -12,6 +13,7 @@ const HomePage = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const current = roles[roleIndex];
@@ -69,7 +71,7 @@ const HomePage = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium mb-8"
           >
             <Sparkles size={13} />
-            Available for hire
+            {t("home.available")}
           </motion.div>
 
           <motion.h1
@@ -107,14 +109,14 @@ const HomePage = () => {
           >
             <Button size="lg" className="font-display font-semibold text-sm" asChild>
               <Link to="/projects">
-                View My Work
-                <ArrowRight className="ml-2 h-4 w-4" />
+                {t("home.viewWork")}
+                <ArrowRight className="ms-2 h-4 w-4" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="font-display font-semibold text-sm" asChild>
               <a href={personalInfo.cvUrl} target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-4 w-4" />
-                Download CV
+                <Download className="me-2 h-4 w-4" />
+                {t("home.downloadCV")}
               </a>
             </Button>
           </motion.div>
