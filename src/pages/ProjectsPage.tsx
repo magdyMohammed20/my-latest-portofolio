@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/data/portfolio-data";
 import PageTransition from "@/components/layout/PageTransition";
+import LazyImage from "@/components/LazyImage";
 
 const ProjectsPage = () => {
   return (
@@ -41,13 +42,10 @@ const ProjectsPage = () => {
                 className="group block rounded-2xl overflow-hidden border border-border/30 bg-card hover:border-primary/25 hover:shadow-[0_20px_60px_-15px_hsl(234_89%_74%/0.15)] transition-all duration-400"
               >
                 <div className="aspect-[16/10] overflow-hidden relative">
-                  <motion.img
+                  <LazyImage
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                    whileHover={{ scale: 1.08 }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-400 flex items-center justify-center">
                     <motion.div
