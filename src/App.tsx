@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HomePage from "@/pages/HomePage";
@@ -21,6 +22,7 @@ const AnimatedRoutes = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <CustomCursor />
       <Navbar />
       <main className="flex-1 pt-16">
         <AnimatePresence mode="wait">
