@@ -1,22 +1,20 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Languages } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 
-const navKeys = [
-  { key: "nav.home", path: "/" },
-  { key: "nav.about", path: "/about" },
-  { key: "nav.skills", path: "/skills" },
-  { key: "nav.experience", path: "/experience" },
-  { key: "nav.projects", path: "/projects" },
+const navLinks = [
+  { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
+  { label: "Skills", path: "/skills" },
+  { label: "Experience", path: "/experience" },
+  { label: "Projects", path: "/projects" },
 ];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { t, lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -33,7 +31,7 @@ const Navbar = () => {
 
         {/* Desktop */}
         <ul className="hidden md:flex items-center gap-1">
-          {navKeys.map((link, i) => {
+          {navLinks.map((link, i) => {
             const isActive = location.pathname === link.path;
             return (
               <motion.li
@@ -48,7 +46,7 @@ const Navbar = () => {
                     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {t(link.key)}
+                  {link.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
@@ -84,17 +82,6 @@ const Navbar = () => {
             </AnimatePresence>
           </motion.button>
 
-          {/* Language toggle */}
-          <motion.button
-            onClick={() => setLang(lang === "en" ? "ar" : "en")}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center gap-1.5 text-xs font-medium"
-            whileTap={{ scale: 0.9 }}
-            aria-label="Toggle language"
-          >
-            <Languages size={18} />
-            <span className="hidden sm:inline">{lang === "en" ? "عربي" : "EN"}</span>
-          </motion.button>
-
           {/* Mobile toggle */}
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
@@ -118,12 +105,12 @@ const Navbar = () => {
             className="md:hidden border-t border-border/30 overflow-hidden bg-background/95 backdrop-blur-xl"
           >
             <ul className="flex flex-col py-4 px-4">
-              {navKeys.map((link, i) => {
+              {navLinks.map((link, i) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <motion.li
                     key={link.path}
-                    initial={{ opacity: 0, x: lang === "ar" ? 16 : -16 }}
+                    initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.04 }}
                   >
@@ -136,7 +123,7 @@ const Navbar = () => {
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                       }`}
                     >
-                      {t(link.key)}
+                      {link.label}
                     </Link>
                   </motion.li>
                 );
