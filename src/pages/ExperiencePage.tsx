@@ -49,86 +49,80 @@ const ExperiencePage = () => {
             </motion.p>
           </div>
 
-          {/* Bento Grid Layout */}
+          {/* Uniform Grid Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 max-w-6xl">
-            {experienceData.map((exp, i) => {
-              const isLarge = i === 0 || i === experienceData.length - 1;
+            {experienceData.map((exp, i) => (
+              <motion.div
+                key={exp.company + exp.role}
+                initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{
+                  delay: 0.2 + i * 0.1,
+                  duration: 0.7,
+                  ease: [0.22, 1, 0.36, 1] as const,
+                }}
+                whileHover={{
+                  y: -6,
+                  boxShadow: "0 24px 48px -16px hsl(234 89% 74% / 0.12)",
+                }}
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/30 bg-card/50 backdrop-blur-sm p-6 sm:p-8 transition-colors duration-500 hover:border-primary/30 hover:bg-card/80 flex flex-col min-h-[220px] sm:min-h-[240px]"
+              >
+                {/* Background gradient on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br from-primary/[0.04] via-transparent to-accent/[0.02]" />
 
-              return (
+                {/* Decorative corner */}
                 <motion.div
-                  key={exp.company + exp.role}
-                  initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{
-                    delay: 0.2 + i * 0.1,
-                    duration: 0.7,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{
-                    y: -6,
-                    boxShadow: "0 24px 48px -16px hsl(234 89% 74% / 0.12)",
-                  }}
-                  className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/30 bg-card/50 backdrop-blur-sm p-6 sm:p-8 transition-colors duration-500 hover:border-primary/30 hover:bg-card/80 ${
-                    isLarge ? "md:col-span-2" : ""
-                  }`}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.4 + i * 0.1, type: "spring", stiffness: 300 }}
+                  className="absolute top-4 right-4 sm:top-6 sm:right-6"
                 >
-                  {/* Background gradient on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br from-primary/[0.04] via-transparent to-accent/[0.02]" />
-
-                  {/* Decorative corner */}
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.4 + i * 0.1, type: "spring", stiffness: 300 }}
-                    className="absolute top-4 right-4 sm:top-6 sm:right-6"
-                  >
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-500">
-                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary opacity-50 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500" />
-                    </div>
-                  </motion.div>
-
-                  {/* Index number */}
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.08 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    className="absolute bottom-4 right-6 sm:bottom-6 sm:right-8 text-6xl sm:text-8xl font-display font-black text-foreground select-none"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </motion.span>
-
-                  <div className="relative z-10">
-                    {/* Period badge */}
-                    <motion.div
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 + i * 0.1 }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15 mb-4 sm:mb-5"
-                    >
-                      <Calendar className="w-3 h-3 text-primary" />
-                      <span className="text-[11px] sm:text-xs font-medium text-primary">
-                        {exp.period}
-                      </span>
-                    </motion.div>
-
-                    {/* Role */}
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-display font-bold text-foreground group-hover:text-primary transition-colors duration-300 mb-1.5">
-                      {exp.role}
-                    </h3>
-
-                    {/* Company */}
-                    <p className="text-accent font-semibold text-sm sm:text-base mb-3 sm:mb-4">
-                      {exp.company}
-                    </p>
-
-                    {/* Description */}
-                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-xl">
-                      {exp.description}
-                    </p>
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-500">
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary opacity-50 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500" />
                   </div>
                 </motion.div>
-              );
-            })}
+
+                {/* Index number */}
+                <motion.span
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.06 }}
+                  transition={{ delay: 0.5 + i * 0.1 }}
+                  className="absolute bottom-3 right-5 sm:bottom-5 sm:right-7 text-5xl sm:text-7xl font-display font-black text-foreground select-none pointer-events-none"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </motion.span>
+
+                <div className="relative z-10 flex flex-col flex-1">
+                  {/* Period badge */}
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 + i * 0.1 }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15 mb-4 self-start"
+                  >
+                    <Calendar className="w-3 h-3 text-primary" />
+                    <span className="text-[11px] sm:text-xs font-medium text-primary">
+                      {exp.period}
+                    </span>
+                  </motion.div>
+
+                  {/* Role */}
+                  <h3 className="text-base sm:text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
+                    {exp.role}
+                  </h3>
+
+                  {/* Company */}
+                  <p className="text-accent font-semibold text-sm mb-3">
+                    {exp.company}
+                  </p>
+
+                  {/* Description */}
+                  <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mt-auto">
+                    {exp.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
           {/* Stats bar */}
