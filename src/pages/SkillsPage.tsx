@@ -54,14 +54,16 @@ const SkillCard = ({ name, index, variant }: { name: string; index: number; vari
   <motion.div
     variants={cardVariants}
     whileHover={{
-      scale: 1.05,
-      y: -8,
+      scale: 1.08,
+      y: -10,
+      rotateY: 5,
       boxShadow:
         variant === "primary"
-          ? "0 20px 40px -12px hsl(234 89% 74% / 0.25), 0 0 0 1px hsl(234 89% 74% / 0.1)"
-          : "0 20px 40px -12px hsl(172 66% 50% / 0.25), 0 0 0 1px hsl(172 66% 50% / 0.1)",
+          ? "0 24px 48px -12px hsl(234 89% 74% / 0.3), 0 0 0 1px hsl(234 89% 74% / 0.15)"
+          : "0 24px 48px -12px hsl(172 66% 50% / 0.3), 0 0 0 1px hsl(172 66% 50% / 0.15)",
+      transition: { type: "spring", stiffness: 400, damping: 15 },
     }}
-    whileTap={{ scale: 0.97 }}
+    whileTap={{ scale: 0.95 }}
     className={`relative group overflow-hidden rounded-xl border p-4 sm:p-5 transition-colors duration-300 flex flex-col items-center gap-3 text-center ${
       variant === "primary"
         ? "border-primary/15 bg-primary/[0.03] hover:border-primary/40 hover:bg-primary/[0.08]"
@@ -81,7 +83,7 @@ const SkillCard = ({ name, index, variant }: { name: string; index: number; vari
     {/* Icon */}
     <motion.div
       className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center"
-      whileHover={{ rotate: [0, -10, 10, 0], transition: { duration: 0.5 } }}
+      whileHover={{ rotate: [0, -12, 12, -6, 0], scale: 1.15, transition: { duration: 0.6, ease: "easeInOut" } }}
     >
       {skillIcons[name] ? (
         <img

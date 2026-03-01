@@ -70,18 +70,18 @@ export const experienceData: Experience[] = [
     period: "Mar 2024 – Present",
     description: "Designing and developing sophisticated user interfaces for fintech applications with focus on accessibility and performance.",
   },
-  {
-    company: "Asad Holding",
-    role: "Senior UI Developer",
-    period: "Sep 2024 – Present",
-    description: "Building modern web interfaces for enterprise solutions, implementing design systems, and ensuring cross-browser compatibility.",
-  },
-  {
-    company: "Matrix",
-    role: "Vue.js Front End Developer",
-    period: "Sep 2024 – Present",
-    description: "Developing dynamic web applications using Vue.js and Vuetify, implementing state management with Vuex, and building reusable component libraries.",
-  },
+  // {
+  //   company: "Asad Holding",
+  //   role: "Senior UI Developer",
+  //   period: "Sep 2024 – Present",
+  //   description: "Building modern web interfaces for enterprise solutions, implementing design systems, and ensuring cross-browser compatibility.",
+  // },
+  // {
+  //   company: "Matrix",
+  //   role: "Vue.js Front End Developer",
+  //   period: "Sep 2024 – Present",
+  //   description: "Developing dynamic web applications using Vue.js and Vuetify, implementing state management with Vuex, and building reusable component libraries.",
+  // },
 ];
 
 export interface Project {
