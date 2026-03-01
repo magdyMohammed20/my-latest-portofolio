@@ -62,13 +62,17 @@ const ExperiencePage = () => {
                   ease: [0.22, 1, 0.36, 1] as const,
                 }}
                 whileHover={{
-                  y: -6,
-                  boxShadow: "0 24px 48px -16px hsl(234 89% 74% / 0.12)",
+                  y: -8,
+                  scale: 1.02,
+                  boxShadow: "0 28px 56px -16px hsl(234 89% 74% / 0.18), 0 0 0 1px hsl(234 89% 74% / 0.1)",
+                  transition: { type: "spring", stiffness: 300, damping: 20 },
                 }}
-                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/30 bg-card/50 backdrop-blur-sm p-6 sm:p-8 transition-colors duration-500 hover:border-primary/30 hover:bg-card/80 flex flex-col min-h-[220px] sm:min-h-[240px]"
+                whileTap={{ scale: 0.98 }}
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/30 bg-card/50 backdrop-blur-sm p-6 sm:p-8 transition-all duration-500 hover:border-primary/30 hover:bg-card/80 flex flex-col min-h-[220px] sm:min-h-[240px] cursor-pointer"
               >
                 {/* Background gradient on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br from-primary/[0.04] via-transparent to-accent/[0.02]" />
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 bg-gradient-to-br from-primary/[0.06] via-transparent to-accent/[0.03]" />
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity duration-1000 bg-[radial-gradient(circle_at_50%_0%,hsl(234_89%_74%/0.15),transparent_60%)]" />
 
                 {/* Decorative corner */}
                 <motion.div
@@ -78,7 +82,7 @@ const ExperiencePage = () => {
                   className="absolute top-4 right-4 sm:top-6 sm:right-6"
                 >
                   <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-500">
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary opacity-50 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-500" />
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary opacity-50 group-hover:opacity-100 group-hover:rotate-45 group-hover:scale-110 transition-all duration-500" />
                   </div>
                 </motion.div>
 
