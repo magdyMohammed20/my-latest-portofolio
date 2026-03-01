@@ -21,20 +21,48 @@ const cardVariants = {
   },
 };
 
+// Devicon CDN mapping for skill logos
+const skillIcons: Record<string, string> = {
+  HTML: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  CSS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  JavaScript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  Bootstrap: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+  Pug: "https://cdn.simpleicons.org/pug/A86454",
+  SASS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
+  React: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  Formik: "https://cdn.simpleicons.org/formik/2563EB",
+  "Tailwind CSS": "https://cdn.simpleicons.org/tailwindcss/06B6D4",
+  Redux: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+  Storybook: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg",
+  "React Table": "https://cdn.simpleicons.org/reacttable/FF4154",
+  "Styled Components": "https://cdn.simpleicons.org/styledcomponents/DB7093",
+  "Material UI": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
+  "Material Table": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
+  "React Filestack": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  "Vue.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+  Vuetify: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg",
+  "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+  Gulp: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg",
+  NPM: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
+  Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+  Prettier: "https://cdn.simpleicons.org/prettier/F7B93E",
+  ESLint: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg",
+  GitHub: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+};
+
 const SkillCard = ({ name, index, variant }: { name: string; index: number; variant: "primary" | "accent" }) => (
   <motion.div
     variants={cardVariants}
     whileHover={{
       scale: 1.05,
       y: -8,
-      rotateY: 5,
       boxShadow:
         variant === "primary"
           ? "0 20px 40px -12px hsl(234 89% 74% / 0.25), 0 0 0 1px hsl(234 89% 74% / 0.1)"
           : "0 20px 40px -12px hsl(172 66% 50% / 0.25), 0 0 0 1px hsl(172 66% 50% / 0.1)",
     }}
     whileTap={{ scale: 0.97 }}
-    className={`relative group overflow-hidden rounded-xl border p-4 sm:p-5 transition-colors duration-300 ${
+    className={`relative group overflow-hidden rounded-xl border p-4 sm:p-5 transition-colors duration-300 flex flex-col items-center gap-3 text-center ${
       variant === "primary"
         ? "border-primary/15 bg-primary/[0.03] hover:border-primary/40 hover:bg-primary/[0.08]"
         : "border-accent/15 bg-accent/[0.03] hover:border-accent/40 hover:bg-accent/[0.08]"
@@ -50,17 +78,31 @@ const SkillCard = ({ name, index, variant }: { name: string; index: number; vari
       }`}
     />
 
-    {/* Number badge */}
-    <span
-      className={`absolute top-2 right-2 sm:top-3 sm:right-3 text-[10px] font-mono opacity-30 group-hover:opacity-60 transition-opacity ${
-        variant === "primary" ? "text-primary" : "text-accent"
-      }`}
+    {/* Icon */}
+    <motion.div
+      className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center"
+      whileHover={{ rotate: [0, -10, 10, 0], transition: { duration: 0.5 } }}
     >
-      {String(index + 1).padStart(2, "0")}
-    </span>
+      {skillIcons[name] ? (
+        <img
+          src={skillIcons[name]}
+          alt={name}
+          className="w-full h-full object-contain drop-shadow-md"
+          loading="lazy"
+        />
+      ) : (
+        <div
+          className={`w-full h-full rounded-lg flex items-center justify-center text-lg font-bold ${
+            variant === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"
+          }`}
+        >
+          {name.charAt(0)}
+        </div>
+      )}
+    </motion.div>
 
     <span
-      className={`relative z-10 text-xs sm:text-sm font-semibold ${
+      className={`relative z-10 text-xs sm:text-sm font-semibold leading-tight ${
         variant === "primary" ? "text-primary" : "text-accent"
       }`}
     >
@@ -154,7 +196,7 @@ const SkillsPage = () => {
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3"
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
               >
                 {skillsData.languages.map((skill, i) => (
                   <SkillCard key={skill} name={skill} index={i} variant="primary" />
@@ -193,7 +235,7 @@ const SkillsPage = () => {
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3"
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
               >
                 {skillsData.tools.map((skill, i) => (
                   <SkillCard key={skill} name={skill} index={i} variant="accent" />
