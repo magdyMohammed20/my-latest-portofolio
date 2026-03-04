@@ -6,114 +6,111 @@ import { Code2, Wrench, Sparkles } from "lucide-react";
 const containerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.06, delayChildren: 0.3 },
+    transition: { staggerChildren: 0.04, delayChildren: 0.3 },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 40, rotateX: 15, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    rotateX: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
-// Devicon CDN mapping for skill logos
-const skillIcons: Record<string, string> = {
-  HTML: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-  CSS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-  JavaScript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  Bootstrap: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
-  Pug: "https://cdn.simpleicons.org/pug/A86454",
-  SASS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
-  React: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  Formik: "https://cdn.simpleicons.org/formik/2563EB",
-  "Tailwind CSS": "https://cdn.simpleicons.org/tailwindcss/06B6D4",
-  Redux: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
-  Storybook: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg",
-  "React Table": "https://cdn.simpleicons.org/reacttable/FF4154",
-  "Styled Components": "https://cdn.simpleicons.org/styledcomponents/DB7093",
-  "Material UI": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
-  "Material Table": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
-  "React Filestack": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  "Vue.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-  Vuetify: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg",
-  "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-  Gulp: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg",
-  NPM: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
-  Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  Prettier: "https://cdn.simpleicons.org/prettier/F7B93E",
-  ESLint: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg",
-  GitHub: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+// Devicon CDN mapping — using themed versions where needed
+const skillIcons: Record<string, { light: string; dark: string }> = {
+  HTML: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+  CSS: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+  JavaScript: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+  Bootstrap: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
+  Pug: { light: "https://cdn.simpleicons.org/pug/A86454", dark: "https://cdn.simpleicons.org/pug/DBA585" },
+  SASS: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" },
+  React: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  Formik: { light: "https://cdn.simpleicons.org/formik/2563EB", dark: "https://cdn.simpleicons.org/formik/6B8AFF" },
+  "Tailwind CSS": { light: "https://cdn.simpleicons.org/tailwindcss/06B6D4", dark: "https://cdn.simpleicons.org/tailwindcss/38BDF8" },
+  Redux: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" },
+  Storybook: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg" },
+  "React Table": { light: "https://cdn.simpleicons.org/reacttable/FF4154", dark: "https://cdn.simpleicons.org/reacttable/FF6B7A" },
+  "Styled Components": { light: "https://cdn.simpleicons.org/styledcomponents/DB7093", dark: "https://cdn.simpleicons.org/styledcomponents/F0A0B8" },
+  "Material UI": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" },
+  "Material Table": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" },
+  "React Filestack": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  "Vue.js": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
+  Vuetify: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg" },
+  "Next.js": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", dark: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
+  Gulp: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg" },
+  NPM: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
+  Git: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+  Prettier: { light: "https://cdn.simpleicons.org/prettier/F7B93E", dark: "https://cdn.simpleicons.org/prettier/F7B93E" },
+  ESLint: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg" },
+  GitHub: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", dark: "https://cdn.simpleicons.org/github/FFFFFF" },
 };
 
-const SkillCard = ({ name, index, variant }: { name: string; index: number; variant: "primary" | "accent" }) => (
-  <motion.div
-    variants={cardVariants}
-    whileHover={{
-      scale: 1.08,
-      y: -10,
-      rotateY: 5,
-      boxShadow:
-        variant === "primary"
-          ? "0 24px 48px -12px hsl(234 89% 74% / 0.3), 0 0 0 1px hsl(234 89% 74% / 0.15)"
-          : "0 24px 48px -12px hsl(172 66% 50% / 0.3), 0 0 0 1px hsl(172 66% 50% / 0.15)",
-      transition: { type: "spring", stiffness: 400, damping: 15 },
-    }}
-    whileTap={{ scale: 0.95 }}
-    className={`relative group overflow-hidden rounded-xl border p-4 sm:p-5 transition-colors duration-300 flex flex-col items-center gap-3 text-center ${
-      variant === "primary"
-        ? "border-primary/15 bg-primary/[0.03] hover:border-primary/40 hover:bg-primary/[0.08]"
-        : "border-accent/15 bg-accent/[0.03] hover:border-accent/40 hover:bg-accent/[0.08]"
-    }`}
-    style={{ perspective: 800 }}
-  >
-    {/* Glow effect on hover */}
-    <div
-      className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
-        variant === "primary"
-          ? "bg-gradient-to-br from-primary/10 via-transparent to-transparent"
-          : "bg-gradient-to-br from-accent/10 via-transparent to-transparent"
-      }`}
-    />
+const SkillCard = ({ name, variant, isDark }: { name: string; variant: "primary" | "accent"; isDark: boolean }) => {
+  const icons = skillIcons[name];
+  const iconUrl = icons ? (isDark ? icons.dark : icons.light) : null;
 
-    {/* Icon */}
+  return (
     <motion.div
-      className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center"
-      whileHover={{ rotate: [0, -12, 12, -6, 0], scale: 1.15, transition: { duration: 0.6, ease: "easeInOut" } }}
-    >
-      {skillIcons[name] ? (
-        <img
-          src={skillIcons[name]}
-          alt={name}
-          className="w-full h-full object-contain drop-shadow-md"
-          loading="lazy"
-        />
-      ) : (
-        <div
-          className={`w-full h-full rounded-lg flex items-center justify-center text-lg font-bold ${
-            variant === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"
-          }`}
-        >
-          {name.charAt(0)}
-        </div>
-      )}
-    </motion.div>
-
-    <span
-      className={`relative z-10 text-xs sm:text-sm font-semibold leading-tight ${
-        variant === "primary" ? "text-primary" : "text-accent"
+      variants={cardVariants}
+      whileHover={{
+        y: -6,
+        scale: 1.04,
+        transition: { duration: 0.2, ease: "easeOut" },
+      }}
+      whileTap={{ scale: 0.97 }}
+      className={`relative group overflow-hidden rounded-xl border p-4 sm:p-5 flex flex-col items-center gap-3 text-center transition-colors duration-200 ${
+        variant === "primary"
+          ? "border-primary/15 bg-primary/[0.03] hover:border-primary/40 hover:bg-primary/[0.08]"
+          : "border-accent/15 bg-accent/[0.03] hover:border-accent/40 hover:bg-accent/[0.08]"
       }`}
     >
-      {name}
-    </span>
-  </motion.div>
-);
+      {/* Glow */}
+      <div
+        className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+          variant === "primary"
+            ? "bg-gradient-to-br from-primary/10 via-transparent to-transparent"
+            : "bg-gradient-to-br from-accent/10 via-transparent to-transparent"
+        }`}
+      />
+
+      {/* Icon */}
+      <div className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center">
+        {iconUrl ? (
+          <img
+            src={iconUrl}
+            alt={name}
+            className="w-full h-full object-contain drop-shadow-sm"
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className={`w-full h-full rounded-lg flex items-center justify-center text-lg font-bold ${
+              variant === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"
+            }`}
+          >
+            {name.charAt(0)}
+          </div>
+        )}
+      </div>
+
+      <span
+        className={`relative z-10 text-xs sm:text-sm font-semibold leading-tight ${
+          variant === "primary" ? "text-primary" : "text-accent"
+        }`}
+      >
+        {name}
+      </span>
+    </motion.div>
+  );
+};
 
 const SkillsPage = () => {
+  // Detect theme from document
+  const isDark = typeof document !== "undefined" && !document.documentElement.classList.contains("light");
+
   return (
     <PageTransition>
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
@@ -125,12 +122,6 @@ const SkillsPage = () => {
               animate={{ opacity: 0.06, scale: 1 }}
               transition={{ duration: 1.2, ease: "easeOut" }}
               className="absolute -top-16 -left-8 w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-primary blur-3xl"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 0.04, scale: 1 }}
-              transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
-              className="absolute -top-8 left-32 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-accent blur-3xl"
             />
 
             <motion.div
@@ -146,8 +137,8 @@ const SkillsPage = () => {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.7 }}
               className="text-3xl sm:text-4xl md:text-6xl font-display font-bold"
             >
@@ -200,8 +191,8 @@ const SkillsPage = () => {
                 animate="visible"
                 className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
               >
-                {skillsData.languages.map((skill, i) => (
-                  <SkillCard key={skill} name={skill} index={i} variant="primary" />
+                {skillsData.languages.map((skill) => (
+                  <SkillCard key={skill} name={skill} variant="primary" isDark={isDark} />
                 ))}
               </motion.div>
             </div>
@@ -239,8 +230,8 @@ const SkillsPage = () => {
                 animate="visible"
                 className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
               >
-                {skillsData.tools.map((skill, i) => (
-                  <SkillCard key={skill} name={skill} index={i} variant="accent" />
+                {skillsData.tools.map((skill) => (
+                  <SkillCard key={skill} name={skill} variant="accent" isDark={isDark} />
                 ))}
               </motion.div>
             </div>
