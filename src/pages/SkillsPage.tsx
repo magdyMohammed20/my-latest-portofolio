@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { skillsData } from "@/data/portfolio-data";
+import { useTheme } from "@/contexts/ThemeContext";
 import PageTransition from "@/components/layout/PageTransition";
+import AnimatedBackground from "@/components/layout/AnimatedBackground";
 import { Code2, Wrench, Sparkles } from "lucide-react";
 
 const containerVariants = {
@@ -19,7 +21,7 @@ const cardVariants = {
   },
 };
 
-// Devicon CDN mapping — using themed versions where needed
+// Theme-aware icon URLs
 const skillIcons: Record<string, { light: string; dark: string }> = {
   HTML: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
   CSS: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
@@ -43,7 +45,7 @@ const skillIcons: Record<string, { light: string; dark: string }> = {
   Gulp: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg" },
   NPM: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
   Git: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-  Prettier: { light: "https://cdn.simpleicons.org/prettier/F7B93E", dark: "https://cdn.simpleicons.org/prettier/F7B93E" },
+  Prettier: { light: "https://cdn.simpleicons.org/prettier/1A2B34", dark: "https://cdn.simpleicons.org/prettier/F7B93E" },
   ESLint: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg" },
   GitHub: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", dark: "https://cdn.simpleicons.org/github/FFFFFF" },
 };
@@ -67,7 +69,6 @@ const SkillCard = ({ name, variant, isDark }: { name: string; variant: "primary"
           : "border-accent/15 bg-accent/[0.03] hover:border-accent/40 hover:bg-accent/[0.08]"
       }`}
     >
-      {/* Glow */}
       <div
         className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
           variant === "primary"
@@ -76,15 +77,9 @@ const SkillCard = ({ name, variant, isDark }: { name: string; variant: "primary"
         }`}
       />
 
-      {/* Icon */}
       <div className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center">
         {iconUrl ? (
-          <img
-            src={iconUrl}
-            alt={name}
-            className="w-full h-full object-contain drop-shadow-sm"
-            loading="lazy"
-          />
+          <img src={iconUrl} alt={name} className="w-full h-full object-contain drop-shadow-sm" loading="lazy" />
         ) : (
           <div
             className={`w-full h-full rounded-lg flex items-center justify-center text-lg font-bold ${
@@ -108,22 +103,16 @@ const SkillCard = ({ name, variant, isDark }: { name: string; variant: "primary"
 };
 
 const SkillsPage = () => {
-  // Detect theme from document
-  const isDark = typeof document !== "undefined" && !document.documentElement.classList.contains("light");
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <PageTransition>
+      <AnimatedBackground variant="skills" />
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6">
           {/* Header */}
           <div className="relative mb-16 sm:mb-20">
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 0.06, scale: 1 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
-              className="absolute -top-16 -left-8 w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-primary blur-3xl"
-            />
-
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -158,7 +147,6 @@ const SkillsPage = () => {
 
           {/* Skills Sections */}
           <div className="space-y-16 sm:space-y-20 max-w-6xl">
-            {/* Languages & Frameworks */}
             <div>
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
@@ -197,7 +185,6 @@ const SkillsPage = () => {
               </motion.div>
             </div>
 
-            {/* Tools */}
             <div>
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
