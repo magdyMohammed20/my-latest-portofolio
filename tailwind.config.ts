@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Sora", "sans-serif"],
-        display: ["Space Grotesk", "sans-serif"],
+        sans: ["General Sans", "sans-serif"],
+        display: ["Satoshi", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

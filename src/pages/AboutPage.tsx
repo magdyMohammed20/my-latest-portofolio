@@ -3,6 +3,7 @@ import { Download, Briefcase } from "lucide-react";
 import { personalInfo, socialIcons } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
 import PageTransition from "@/components/layout/PageTransition";
+import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
 const stagger = {
   animate: { transition: { staggerChildren: 0.08 } },
@@ -16,6 +17,7 @@ const fadeUp = {
 const AboutPage = () => {
   return (
     <PageTransition>
+      <AnimatedBackground variant="about" />
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6">
           <motion.div
@@ -54,13 +56,13 @@ const AboutPage = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl border border-border/40 bg-card text-muted-foreground hover:text-primary hover:border-primary/30 hover:shadow-[0_0_20px_hsl(234_89%_74%/0.15)] transition-all duration-300"
+                  className="p-3 rounded-xl border border-border/40 bg-card text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors duration-200"
                   aria-label={label}
-                  whileHover={{ y: -6, scale: 1.15, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                  initial={{ opacity: 0, scale: 0, rotate: -10 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  transition={{ delay: 0.5 + i * 0.08, type: "spring", stiffness: 260, damping: 15 }}
+                  whileHover={{ y: -4, scale: 1.1, transition: { duration: 0.2, ease: "easeOut" } }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5 + i * 0.08, type: "spring", stiffness: 260, damping: 20 }}
                 >
                   <Icon size={18} />
                 </motion.a>
@@ -68,7 +70,7 @@ const AboutPage = () => {
             </motion.div>
 
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3">
-              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+              <motion.div whileHover={{ scale: 1.05, y: -2, transition: { duration: 0.2 } }} whileTap={{ scale: 0.97 }}>
                 <Button size="lg" className="font-display font-semibold" asChild>
                   <a href={personalInfo.cvUrl} target="_blank" rel="noopener noreferrer">
                     <Download className="mr-2 h-4 w-4" />
@@ -76,7 +78,7 @@ const AboutPage = () => {
                   </a>
                 </Button>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+              <motion.div whileHover={{ scale: 1.05, y: -2, transition: { duration: 0.2 } }} whileTap={{ scale: 0.97 }}>
                 <Button size="lg" variant="outline" className="font-display font-semibold" asChild>
                   <a href={personalInfo.hireUrl} target="_blank" rel="noopener noreferrer">
                     <Briefcase className="mr-2 h-4 w-4" />

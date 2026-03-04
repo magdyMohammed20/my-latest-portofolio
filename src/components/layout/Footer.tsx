@@ -12,10 +12,10 @@ const Footer = () => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-xl border border-border/30 bg-card/50 text-muted-foreground hover:text-primary hover:border-primary/30 hover:shadow-[0_0_20px_hsl(234_89%_74%/0.12)] transition-all duration-300"
+              className="p-2.5 rounded-xl border border-border/30 bg-card/50 text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors duration-200"
               aria-label={label}
-              whileHover={{ y: -4, scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              whileHover={{ y: -4, scale: 1.08, transition: { duration: 0.2, ease: "easeOut" } }}
+              whileTap={{ scale: 0.95 }}
             >
               <Icon size={16} />
             </motion.a>
