@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
+import logoImg from "@/assets/logo.png";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -24,9 +25,12 @@ const Navbar = () => {
       transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
-      <div className="container mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-display font-extrabold text-gradient tracking-tight">
-          M.
+      <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2">
+          <img src={logoImg} alt="Logo" className="w-8 h-8 sm:w-9 sm:h-9 object-contain" />
+          <span className="text-lg font-display font-bold text-gradient tracking-tight hidden sm:inline">
+            Magdy
+          </span>
         </Link>
 
         {/* Desktop */}
@@ -42,7 +46,7 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
+                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
                     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -62,10 +66,9 @@ const Navbar = () => {
 
         {/* Controls */}
         <div className="flex items-center gap-2">
-          {/* Theme toggle */}
           <motion.button
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-200"
             whileTap={{ scale: 0.9 }}
             aria-label="Toggle theme"
           >
@@ -82,10 +85,9 @@ const Navbar = () => {
             </AnimatePresence>
           </motion.button>
 
-          {/* Mobile toggle */}
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
+            className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted transition-colors duration-200"
             whileTap={{ scale: 0.9 }}
             aria-label="Toggle menu"
           >
@@ -117,7 +119,7 @@ const Navbar = () => {
                     <Link
                       to={link.path}
                       onClick={() => setIsOpen(false)}
-                      className={`block px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 ${
+                      className={`block px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200 ${
                         isActive
                           ? "text-primary bg-primary/10"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
