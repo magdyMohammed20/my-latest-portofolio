@@ -26,8 +26,14 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logoImg} alt="Logo" className="w-8 h-8 sm:w-9 sm:h-9 object-contain" />
+        <Link to="/" className="flex items-center gap-2 group">
+          <motion.img
+            src={logoImg}
+            alt="Logo"
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+            whileHover={{ rotate: 10, scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 300, damping: 15 }}
+          />
           <span className="text-lg font-display font-bold text-gradient tracking-tight hidden sm:inline">
             Magdy
           </span>
@@ -53,9 +59,16 @@ const Navbar = () => {
                   {link.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 bg-primary/10 rounded-lg -z-10"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      layoutId="nav-active"
+                      className="absolute -bottom-1 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-primary"
+                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    />
+                  )}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-glow"
+                      className="absolute -bottom-1 left-1/2 h-[6px] w-8 -translate-x-1/2 rounded-full bg-primary/30 blur-sm"
+                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
                     />
                   )}
                 </Link>
@@ -119,12 +132,19 @@ const Navbar = () => {
                     <Link
                       to={link.path}
                       onClick={() => setIsOpen(false)}
-                      className={`block px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200 ${
+                      className={`relative block px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200 ${
                         isActive
-                          ? "text-primary bg-primary/10"
+                          ? "text-primary"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                       }`}
                     >
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-mobile-active"
+                          className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full bg-primary"
+                          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                        />
+                      )}
                       {link.label}
                     </Link>
                   </motion.li>
