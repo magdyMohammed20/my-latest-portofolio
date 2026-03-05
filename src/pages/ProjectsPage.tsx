@@ -10,7 +10,7 @@ const ProjectsPage = () => {
     <PageTransition>
       <AnimatedBackground variant="projects" />
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <motion.span
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -29,7 +29,7 @@ const ProjectsPage = () => {
             Latest <span className="text-gradient">Works</span>
           </motion.h1>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-6xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {projectsData.map((project, i) => (
               <motion.a
                 key={project.title}
