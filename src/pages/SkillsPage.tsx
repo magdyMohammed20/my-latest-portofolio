@@ -112,7 +112,7 @@ const SkillsPage = () => {
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6">
           {/* Header */}
-          <div className="relative mb-16 sm:mb-20">
+          <div className="relative mb-16 sm:mb-20 max-w-6xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -146,7 +146,7 @@ const SkillsPage = () => {
           </div>
 
           {/* Skills Sections */}
-          <div className="space-y-16 sm:space-y-20 max-w-6xl">
+          <div className="space-y-16 sm:space-y-20 max-w-6xl mx-auto">
             <div>
               <motion.div
                 initial={{ opacity: 0, x: -30 }}

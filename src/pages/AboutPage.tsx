@@ -19,7 +19,7 @@ const AboutPage = () => {
     <PageTransition>
       <AnimatedBackground variant="about" />
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <motion.div
             className="max-w-3xl mx-auto"
             variants={stagger}

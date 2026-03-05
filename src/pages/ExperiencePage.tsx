@@ -11,7 +11,7 @@ const ExperiencePage = () => {
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6">
           {/* Header */}
-          <div className="relative mb-16 sm:mb-20">
+          <div className="relative mb-16 sm:mb-20 max-w-6xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -45,7 +45,7 @@ const ExperiencePage = () => {
           </div>
 
           {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 max-w-6xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 max-w-6xl mx-auto">
             {experienceData.map((exp, i) => (
               <motion.div
                 key={exp.company + exp.role}
@@ -118,7 +118,7 @@ const ExperiencePage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.6 }}
-            className="mt-12 sm:mt-16 max-w-6xl grid grid-cols-3 gap-4 sm:gap-6 p-5 sm:p-8 rounded-2xl border border-border/20 bg-card/30 backdrop-blur-sm"
+            className="mt-12 sm:mt-16 max-w-6xl mx-auto grid grid-cols-3 gap-4 sm:gap-6 p-5 sm:p-8 rounded-2xl border border-border/20 bg-card/30 backdrop-blur-sm"
           >
             {[
               { label: "Years Experience", value: "5+" },
