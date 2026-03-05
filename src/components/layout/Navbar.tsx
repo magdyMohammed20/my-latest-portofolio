@@ -52,25 +52,20 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
-                    isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                    isActive
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {link.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active"
-                      className="absolute -bottom-1 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full bg-primary"
-                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-lg bg-primary"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-glow"
-                      className="absolute -bottom-1 left-1/2 h-[6px] w-8 -translate-x-1/2 rounded-full bg-primary/30 blur-sm"
-                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                    />
-                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               </motion.li>
             );
