@@ -21,33 +21,41 @@ const cardVariants = {
   },
 };
 
-// Theme-aware icon URLs
 const skillIcons: Record<string, { light: string; dark: string }> = {
   HTML: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
   CSS: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
   JavaScript: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-  Bootstrap: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
-  Pug: { light: "https://cdn.simpleicons.org/pug/A86454", dark: "https://cdn.simpleicons.org/pug/DBA585" },
+  PugJS: { light: "https://cdn.simpleicons.org/pug/A86454", dark: "https://cdn.simpleicons.org/pug/DBA585" },
   SASS: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" },
+  Bootstrap: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
   React: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  Formik: { light: "https://cdn.simpleicons.org/formik/2563EB", dark: "https://cdn.simpleicons.org/formik/6B8AFF" },
-  "Tailwind CSS": { light: "https://cdn.simpleicons.org/tailwindcss/06B6D4", dark: "https://cdn.simpleicons.org/tailwindcss/38BDF8" },
-  Redux: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" },
-  Storybook: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/storybook/storybook-original.svg" },
-  "React Table": { light: "https://cdn.simpleicons.org/reacttable/FF4154", dark: "https://cdn.simpleicons.org/reacttable/FF6B7A" },
-  "Styled Components": { light: "https://cdn.simpleicons.org/styledcomponents/DB7093", dark: "https://cdn.simpleicons.org/styledcomponents/F0A0B8" },
-  "Material UI": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" },
-  "Material Table": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" },
-  "React Filestack": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
   "Vue.js": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
-  Vuetify: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg" },
   "Next.js": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", dark: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
-  Gulp: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg" },
+  Gatsby: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gatsby/gatsby-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gatsby/gatsby-original.svg" },
+  "Tailwind CSS": { light: "https://cdn.simpleicons.org/tailwindcss/06B6D4", dark: "https://cdn.simpleicons.org/tailwindcss/38BDF8" },
+  "Material UI": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg" },
+  Vuetify: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg" },
+  Redux: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" },
+  "Formik & Yup": { light: "https://cdn.simpleicons.org/formik/2563EB", dark: "https://cdn.simpleicons.org/formik/6B8AFF" },
+  VeeValidate: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
+  "Vue Router": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
+  "Styled Components": { light: "https://cdn.simpleicons.org/styledcomponents/DB7093", dark: "https://cdn.simpleicons.org/styledcomponents/F0A0B8" },
+  "React Table": { light: "https://cdn.simpleicons.org/reacttable/FF4154", dark: "https://cdn.simpleicons.org/reacttable/FF6B7A" },
+  "React Filestack": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  Axios: { light: "https://cdn.simpleicons.org/axios/5A29E4", dark: "https://cdn.simpleicons.org/axios/7B61FF" },
+  "React i18next": { light: "https://cdn.simpleicons.org/i18next/26A69A", dark: "https://cdn.simpleicons.org/i18next/4DB6AC" },
+  "React Joyride": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  "Vue Signature Pad": { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
+  Jest: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" },
+  "React Testing Library": { light: "https://cdn.simpleicons.org/testinglibrary/E33332", dark: "https://cdn.simpleicons.org/testinglibrary/FF6B6B" },
+  GulpJS: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg" },
   NPM: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
   Git: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+  GitHub: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", dark: "https://cdn.simpleicons.org/github/FFFFFF" },
+  Bitbucket: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original.svg", dark: "https://cdn.simpleicons.org/bitbucket/2684FF" },
   Prettier: { light: "https://cdn.simpleicons.org/prettier/1A2B34", dark: "https://cdn.simpleicons.org/prettier/F7B93E" },
   ESLint: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg", dark: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg" },
-  GitHub: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", dark: "https://cdn.simpleicons.org/github/FFFFFF" },
+  Jira: { light: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg", dark: "https://cdn.simpleicons.org/jira/2684FF" },
 };
 
 const SkillCard = ({ name, variant, isDark }: { name: string; variant: "primary" | "accent"; isDark: boolean }) => {
@@ -111,7 +119,6 @@ const SkillsPage = () => {
       <AnimatedBackground variant="skills" />
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6">
-          {/* Header */}
           <div className="relative mb-16 sm:mb-20 max-w-6xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -145,7 +152,6 @@ const SkillsPage = () => {
             </motion.p>
           </div>
 
-          {/* Skills Sections */}
           <div className="space-y-16 sm:space-y-20 max-w-6xl mx-auto">
             <div>
               <motion.div
