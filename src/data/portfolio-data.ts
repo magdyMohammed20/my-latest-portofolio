@@ -85,6 +85,7 @@ export interface Project {
   title: string;
   url: string;
   image: string;
+  category: "current" | "previous";
 }
 
 export const projectsData: Project[] = [
@@ -92,21 +93,25 @@ export const projectsData: Project[] = [
     title: "Bright Template",
     url: "https://bright-nine.vercel.app",
     image: "https://magdy-portofolio-chi.vercel.app/static/media/Bright.49f1fce7.PNG",
-  },
-  {
-    title: "Conference Template",
-    url: "https://application-on-bootstrap-4.vercel.app",
-    image: "https://magdy-portofolio-chi.vercel.app/static/media/TheEvent.d917dc0a.PNG",
+    category: "current",
   },
   {
     title: "Tailwind React Template",
     url: "https://tailwind-react-template.vercel.app",
     image: "https://magdy-portofolio-chi.vercel.app/static/media/Tailwind.ea8ab441.PNG",
+    category: "current",
   },
   {
     title: "TailwindCSS App",
     url: "https://basic-tailwindcss-with-react.vercel.app",
     image: "https://magdy-portofolio-chi.vercel.app/static/media/tailwindapp.a9469191.png",
+    category: "current",
+  },
+  {
+    title: "Conference Template",
+    url: "https://application-on-bootstrap-4.vercel.app",
+    image: "https://magdy-portofolio-chi.vercel.app/static/media/TheEvent.d917dc0a.PNG",
+    category: "previous",
   },
 ];
 
