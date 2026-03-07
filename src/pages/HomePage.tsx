@@ -38,7 +38,7 @@ const HomePage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="home" />
-      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center relative overflow-hidden">
+      <div className="h-[calc(100vh-80px)] flex items-center justify-center relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 text-center relative z-10 py-20">
           <motion.div
             initial={{ opacity: 0, scale: 0.5, y: 20 }}
