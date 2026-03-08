@@ -114,8 +114,8 @@ const SkillsPage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="skills" />
-      <div className="h-[calc(100vh-64px)] flex flex-col overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col flex-1 min-h-0 max-w-6xl">
+      <div className="min-h-[calc(100vh-64px)] py-10 sm:py-14">
+        <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           {/* Header */}
           <div className="mb-6 sm:mb-8">
             <motion.div
