@@ -31,7 +31,7 @@ const ProjectsPage = () => {
             </motion.h1>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 flex-1 min-h-0">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {projectsData.map((project, i) => (
               <motion.a
                 key={project.title}
