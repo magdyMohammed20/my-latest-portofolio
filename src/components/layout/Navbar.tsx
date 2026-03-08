@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
-import logoImg from "@/assets/logo.png";
+
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -27,13 +27,15 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <motion.img
-            src={logoImg}
-            alt="Logo"
-            className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+          <motion.div
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary flex items-center justify-center"
             whileHover={{ rotate: 10, scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          />
+          >
+            <span className="text-primary-foreground font-display font-black text-lg sm:text-xl leading-none">
+              M
+            </span>
+          </motion.div>
           <span className="text-lg font-display font-bold text-gradient tracking-tight hidden sm:inline">
             Magdy
           </span>
