@@ -9,8 +9,8 @@ const ProjectsPage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="projects" />
-      <div className="h-[calc(100vh-64px)] flex flex-col overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 max-w-6xl py-12 sm:py-16 flex flex-col flex-1">
+      <div className="min-h-[calc(100vh-64px)] flex flex-col py-12 sm:py-16">
+        <div className="container mx-auto px-4 sm:px-6 max-w-6xl flex flex-col flex-1">
           <div className="mb-8 sm:mb-10">
             <motion.span
               initial={{ opacity: 0, x: -30 }}

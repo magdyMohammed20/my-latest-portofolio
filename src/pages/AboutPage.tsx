@@ -18,7 +18,7 @@ const AboutPage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="about" />
-      <div className="h-[calc(100vh-64px)] flex items-center overflow-hidden">
+      <div className="min-h-[calc(100vh-64px)] flex items-center py-10 sm:py-16">
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <motion.div
             className="max-w-3xl mx-auto"

@@ -20,11 +20,9 @@ const queryClient = new QueryClient();
 const AnimatedRoutes = () => {
   const location = useLocation();
   const isHome = location.pathname === "/";
-  const noScrollPages = ["/", "/about", "/projects"];
-  const isNoScroll = noScrollPages.includes(location.pathname);
 
   return (
-    <div className={`flex flex-col ${isNoScroll ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
+    <div className={`flex flex-col ${isHome ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
       <CustomCursor />
       <Navbar />
       <main className="flex-1 pt-16">
@@ -39,7 +37,7 @@ const AnimatedRoutes = () => {
           </Routes>
         </AnimatePresence>
       </main>
-      {!isNoScroll && <Footer />}
+      {!isHome && <Footer />}
     </div>
   );
 };
