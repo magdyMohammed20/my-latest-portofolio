@@ -37,7 +37,7 @@ const AnimatedRoutes = () => {
           </Routes>
         </AnimatePresence>
       </main>
-      {!isNoScroll && <Footer />}
+      {!isHome && <Footer />}
     </div>
   );
 };
