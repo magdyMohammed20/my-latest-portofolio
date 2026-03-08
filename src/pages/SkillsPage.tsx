@@ -141,7 +141,7 @@ const SkillsPage = () => {
           </div>
 
           {/* Content */}
-          <div className="flex-1 min-h-0 overflow-y-auto space-y-8 sm:space-y-10 pr-1 scrollbar-thin">
+          <div className="space-y-8 sm:space-y-10">
             {/* Languages & Frameworks */}
             <div>
               <motion.div
