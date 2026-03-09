@@ -2,14 +2,14 @@ import { motion } from "framer-motion";
 import { experienceData } from "@/data/portfolio-data";
 import PageTransition from "@/components/layout/PageTransition";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Briefcase, Calendar } from "lucide-react";
 
 const ExperiencePage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="experience" />
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
-        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
           {/* Header */}
           <div className="relative mb-14 sm:mb-18">
             <motion.div
@@ -33,82 +33,65 @@ const ExperiencePage = () => {
               Professional{" "}
               <span className="text-gradient">Experience</span>
             </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 0.6, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.6 }}
-              className="text-muted-foreground text-sm sm:text-base mt-4 max-w-lg"
-            >
-              A journey through my professional career, building impactful digital products.
-            </motion.p>
           </div>
 
-          {/* Timeline */}
-          <div className="relative">
-            {/* Timeline line */}
-            <motion.div
-              className="absolute left-4 sm:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary/40 via-accent/30 to-transparent"
-              initial={{ scaleY: 0, originY: 0 }}
-              animate={{ scaleY: 1 }}
-              transition={{ delay: 0.4, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            />
+          {/* Bento-style cards */}
+          <div className="space-y-4 sm:space-y-5">
+            {experienceData.map((exp, i) => (
+              <motion.div
+                key={exp.company + exp.role}
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  delay: 0.25 + i * 0.1,
+                  duration: 0.7,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ scale: 1.01, transition: { duration: 0.2 } }}
+                className="group relative"
+              >
+                <div className="relative overflow-hidden rounded-2xl border border-border/20 bg-card/40 backdrop-blur-md hover:border-primary/30 transition-all duration-500">
+                  {/* Glow effect on hover */}
+                  <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-primary/20 via-accent/10 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
 
-            <div className="space-y-2">
-              {experienceData.map((exp, i) => (
-                <motion.div
-                  key={exp.company + exp.role}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    delay: 0.3 + i * 0.12,
-                    duration: 0.6,
-                    ease: [0.22, 1, 0.36, 1] as const,
-                  }}
-                  className="relative pl-12 sm:pl-16 group"
-                >
-                  {/* Timeline dot */}
-                  <motion.div
-                    className="absolute left-2.5 sm:left-4 top-6 w-3 h-3 sm:w-4 sm:h-4 rounded-full border-2 border-primary bg-background z-10 group-hover:bg-primary group-hover:scale-125 transition-all duration-300"
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ delay: 0.5 + i * 0.12, type: "spring", stiffness: 300 }}
-                  />
-
-                  {/* Pulse ring on hover */}
-                  <div className="absolute left-2.5 sm:left-4 top-6 w-3 h-3 sm:w-4 sm:h-4 rounded-full border border-primary/40 opacity-0 group-hover:opacity-100 group-hover:scale-[2.5] transition-all duration-500 pointer-events-none" />
-
-                  {/* Card */}
-                  <motion.div
-                    whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                    className="relative p-5 sm:p-6 rounded-xl border border-border/20 bg-card/30 backdrop-blur-sm hover:border-primary/30 hover:bg-card/60 transition-all duration-300 mb-2"
-                  >
-                    {/* Period badge */}
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/8 border border-primary/15 mb-3">
-                      <Calendar className="w-3 h-3 text-primary" />
-                      <span className="text-[11px] sm:text-xs font-medium text-primary">
-                        {exp.period}
-                      </span>
+                  <div className="relative bg-card/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 sm:gap-8 items-start">
+                    {/* Left: Index + Period */}
+                    <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 sm:min-w-[140px] shrink-0">
+                      <motion.span
+                        className="text-4xl sm:text-5xl font-display font-black text-gradient leading-none"
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.4 + i * 0.1, type: "spring", stiffness: 200 }}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </motion.span>
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15">
+                        <Calendar className="w-3 h-3 text-primary" />
+                        <span className="text-[11px] sm:text-xs font-medium text-primary whitespace-nowrap">
+                          {exp.period}
+                        </span>
+                      </div>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors duration-200 mb-1">
-                      {exp.role}
-                    </h3>
-
-                    <div className="flex items-center gap-1.5 mb-3">
-                      <MapPin className="w-3 h-3 text-accent" />
-                      <p className="text-accent font-semibold text-sm">
+                    {/* Right: Content */}
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-lg sm:text-xl font-display font-bold text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
+                        {exp.role}
+                      </h3>
+                      <p className="text-accent font-semibold text-sm mb-3">
                         {exp.company}
+                      </p>
+                      <p className="text-muted-foreground text-sm leading-relaxed">
+                        {exp.description}
                       </p>
                     </div>
 
-                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
-                      {exp.description}
-                    </p>
-                  </motion.div>
-                </motion.div>
-              ))}
-            </div>
+                    {/* Decorative corner accent */}
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-primary/[0.06] to-transparent rounded-bl-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
           {/* Stats */}
