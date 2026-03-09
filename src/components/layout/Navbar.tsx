@@ -36,7 +36,6 @@ const Navbar = () => {
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           />
         </Link>
-        </Link>
 
         {/* Desktop */}
         <ul className="hidden md:flex items-center gap-1">
