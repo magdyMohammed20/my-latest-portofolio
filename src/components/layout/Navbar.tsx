@@ -26,37 +26,27 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
-          {/* Hexagonal dev logo */}
+          {/* Terminal-style logo */}
           <motion.div
-            className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center"
-            whileHover={{ rotate: 360, scale: 1.1 }}
-            transition={{ type: "spring", stiffness: 200, damping: 12 }}
+            className="relative flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg border border-primary/30 bg-primary/10"
+            whileHover={{ scale: 1.08, borderColor: "hsl(var(--primary))" }}
+            transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >
-            <svg viewBox="0 0 40 40" className="w-full h-full" fill="none">
-              {/* Hex shape */}
-              <path
-                d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z"
-                className="fill-primary stroke-primary"
-                strokeWidth="1.5"
-              />
-              {/* Inner hex cutout */}
-              <path
-                d="M20 7 L31 13 L31 27 L20 33 L9 27 L9 13 Z"
-                className="fill-background/30"
-              />
-              {/* Code brackets */}
-              <text
-                x="20"
-                y="24"
-                textAnchor="middle"
-                className="fill-primary-foreground"
-                fontFamily="monospace"
-                fontWeight="900"
-                fontSize="13"
-              >
-                {"{ }"}
-              </text>
-            </svg>
+            <motion.span
+              className="text-accent font-mono font-bold text-base sm:text-lg leading-none"
+              animate={{ opacity: [1, 0.4, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              &gt;
+            </motion.span>
+            <span className="text-primary font-mono font-black text-base sm:text-lg leading-none tracking-tight">
+              M
+            </span>
+            <motion.span
+              className="w-[2px] h-4 sm:h-5 bg-primary rounded-full ml-0.5"
+              animate={{ opacity: [1, 0] }}
+              transition={{ duration: 0.6, repeat: Infinity, repeatType: "reverse" }}
+            />
           </motion.div>
           <div className="hidden sm:flex flex-col leading-none">
             <span className="text-sm font-display font-bold text-foreground tracking-tight">

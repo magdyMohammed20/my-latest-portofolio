@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { experienceData } from "@/data/portfolio-data";
 import PageTransition from "@/components/layout/PageTransition";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
-import { Briefcase, Calendar } from "lucide-react";
+import { Briefcase, Calendar, ChevronRight } from "lucide-react";
 
 const ExperiencePage = () => {
   return (
@@ -11,7 +11,7 @@ const ExperiencePage = () => {
       <div className="min-h-[calc(100vh-80px)] py-20 sm:py-28">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
           {/* Header */}
-          <div className="relative mb-14 sm:mb-18">
+          <div className="relative mb-14">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -35,59 +35,62 @@ const ExperiencePage = () => {
             </motion.h1>
           </div>
 
-          {/* Bento-style cards */}
-          <div className="space-y-4 sm:space-y-5">
+          {/* Accordion-style stacked cards */}
+          <div className="space-y-3">
             {experienceData.map((exp, i) => (
               <motion.div
                 key={exp.company + exp.role}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -60 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{
-                  delay: 0.25 + i * 0.1,
-                  duration: 0.7,
+                  delay: 0.2 + i * 0.1,
+                  duration: 0.6,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={{ scale: 1.01, transition: { duration: 0.2 } }}
+                whileHover={{ x: 8, transition: { duration: 0.25 } }}
                 className="group relative"
               >
-                <div className="relative overflow-hidden rounded-2xl border border-border/20 bg-card/40 backdrop-blur-md hover:border-primary/30 transition-all duration-500">
-                  {/* Glow effect on hover */}
-                  <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-primary/20 via-accent/10 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
+                {/* Left accent bar */}
+                <div className="absolute left-0 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-primary via-accent to-primary/30 opacity-30 group-hover:opacity-100 transition-opacity duration-300" />
 
-                  <div className="relative bg-card/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 sm:gap-8 items-start">
-                    {/* Left: Index + Period */}
-                    <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 sm:min-w-[140px] shrink-0">
-                      <motion.span
-                        className="text-4xl sm:text-5xl font-display font-black text-gradient leading-none"
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.4 + i * 0.1, type: "spring", stiffness: 200 }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </motion.span>
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15">
-                        <Calendar className="w-3 h-3 text-primary" />
-                        <span className="text-[11px] sm:text-xs font-medium text-primary whitespace-nowrap">
-                          {exp.period}
-                        </span>
+                <div className="ml-4 sm:ml-6 flex items-stretch gap-4 sm:gap-6 p-4 sm:p-6 rounded-xl border border-border/15 bg-card/30 backdrop-blur-sm hover:bg-card/60 hover:border-primary/20 transition-all duration-300">
+                  {/* Period column */}
+                  <div className="hidden sm:flex flex-col items-center justify-center min-w-[100px] border-r border-border/20 pr-4 sm:pr-6">
+                    <Calendar className="w-4 h-4 text-primary/60 mb-2" />
+                    <span className="text-[11px] font-mono font-medium text-muted-foreground text-center leading-snug">
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 min-w-0">
+                    <div className="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/15 mb-2">
+                      <Calendar className="w-3 h-3 text-primary" />
+                      <span className="text-[10px] font-medium text-primary">{exp.period}</span>
+                    </div>
+
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors duration-200">
+                          {exp.role}
+                        </h3>
+                        <p className="text-accent font-semibold text-sm mt-0.5">
+                          {exp.company}
+                        </p>
                       </div>
+
+                      <motion.div
+                        className="shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors"
+                        animate={{ x: [0, 3, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </motion.div>
                     </div>
 
-                    {/* Right: Content */}
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg sm:text-xl font-display font-bold text-foreground group-hover:text-primary transition-colors duration-300 mb-1">
-                        {exp.role}
-                      </h3>
-                      <p className="text-accent font-semibold text-sm mb-3">
-                        {exp.company}
-                      </p>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {exp.description}
-                      </p>
-                    </div>
-
-                    {/* Decorative corner accent */}
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-primary/[0.06] to-transparent rounded-bl-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mt-3">
+                      {exp.description}
+                    </p>
                   </div>
                 </div>
               </motion.div>
