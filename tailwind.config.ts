@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Nunito Sans", "sans-serif"],
-        display: ["Urbanist", "sans-serif"],
+        sans: ["Albert Sans", "sans-serif"],
+        display: ["Red Hat Display", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
