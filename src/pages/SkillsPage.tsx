@@ -21,46 +21,48 @@ const cardVariants = {
   },
 };
 
-// All icons use simpleicons for consistent material-style flat colored logos
-const skillIcons: Record<string, string> = {
-  HTML: "https://cdn.simpleicons.org/html5/E34F26",
-  CSS: "https://cdn.simpleicons.org/css3/1572B6",
-  JavaScript: "https://cdn.simpleicons.org/javascript/F7DF1E",
-  PugJS: "https://cdn.simpleicons.org/pug/A86454",
-  SASS: "https://cdn.simpleicons.org/sass/CC6699",
-  Bootstrap: "https://cdn.simpleicons.org/bootstrap/7952B3",
-  React: "https://cdn.simpleicons.org/react/61DAFB",
-  "Vue.js": "https://cdn.simpleicons.org/vuedotjs/4FC08D",
-  "Next.js": "https://cdn.simpleicons.org/nextdotjs/000000",
-  Gatsby: "https://cdn.simpleicons.org/gatsby/663399",
-  "Tailwind CSS": "https://cdn.simpleicons.org/tailwindcss/06B6D4",
-  "Material UI": "https://cdn.simpleicons.org/mui/007FFF",
-  Vuetify: "https://cdn.simpleicons.org/vuetify/1867C0",
-  Redux: "https://cdn.simpleicons.org/redux/764ABC",
-  "Formik & Yup": "https://cdn.simpleicons.org/react/61DAFB",
-  VeeValidate: "https://cdn.simpleicons.org/vuedotjs/4FC08D",
-  "Vue Router": "https://cdn.simpleicons.org/vuedotjs/4FC08D",
-  "Styled Components": "https://cdn.simpleicons.org/styledcomponents/DB7093",
-  "React Table": "https://cdn.simpleicons.org/reacttable/FF4154",
-  "React Filestack": "https://cdn.simpleicons.org/react/61DAFB",
-  Axios: "https://cdn.simpleicons.org/axios/5A29E4",
-  "React i18next": "https://cdn.simpleicons.org/i18next/26A69A",
-  "React Joyride": "https://cdn.simpleicons.org/react/61DAFB",
-  "Vue Signature Pad": "https://cdn.simpleicons.org/vuedotjs/4FC08D",
-  Jest: "https://cdn.simpleicons.org/jest/C21325",
-  "React Testing Library": "https://cdn.simpleicons.org/testinglibrary/E33332",
-  GulpJS: "https://cdn.simpleicons.org/gulp/CF4647",
-  NPM: "https://cdn.simpleicons.org/npm/CB3837",
-  Git: "https://cdn.simpleicons.org/git/F05032",
-  GitHub: "https://cdn.simpleicons.org/github/181717",
-  Bitbucket: "https://cdn.simpleicons.org/bitbucket/0052CC",
-  Prettier: "https://cdn.simpleicons.org/prettier/F7B93E",
-  ESLint: "https://cdn.simpleicons.org/eslint/4B32C3",
-  Jira: "https://cdn.simpleicons.org/jira/0052CC",
+// Theme-aware icons: provide both light and dark URLs where needed
+const skillIcons: Record<string, { light: string; dark: string }> = {
+  HTML: { light: "https://cdn.simpleicons.org/html5/E34F26", dark: "https://cdn.simpleicons.org/html5/E34F26" },
+  CSS: { light: "https://cdn.simpleicons.org/css3/1572B6", dark: "https://cdn.simpleicons.org/css3/1572B6" },
+  JavaScript: { light: "https://cdn.simpleicons.org/javascript/F7DF1E", dark: "https://cdn.simpleicons.org/javascript/F7DF1E" },
+  PugJS: { light: "https://cdn.simpleicons.org/pug/A86454", dark: "https://cdn.simpleicons.org/pug/DBA58C" },
+  SASS: { light: "https://cdn.simpleicons.org/sass/CC6699", dark: "https://cdn.simpleicons.org/sass/CC6699" },
+  Bootstrap: { light: "https://cdn.simpleicons.org/bootstrap/7952B3", dark: "https://cdn.simpleicons.org/bootstrap/9B6FD4" },
+  React: { light: "https://cdn.simpleicons.org/react/087EA4", dark: "https://cdn.simpleicons.org/react/61DAFB" },
+  "Vue.js": { light: "https://cdn.simpleicons.org/vuedotjs/4FC08D", dark: "https://cdn.simpleicons.org/vuedotjs/4FC08D" },
+  "Next.js": { light: "https://cdn.simpleicons.org/nextdotjs/000000", dark: "https://cdn.simpleicons.org/nextdotjs/FFFFFF" },
+  Gatsby: { light: "https://cdn.simpleicons.org/gatsby/663399", dark: "https://cdn.simpleicons.org/gatsby/9B6FD4" },
+  "Tailwind CSS": { light: "https://cdn.simpleicons.org/tailwindcss/06B6D4", dark: "https://cdn.simpleicons.org/tailwindcss/06B6D4" },
+  "Material UI": { light: "https://cdn.simpleicons.org/mui/007FFF", dark: "https://cdn.simpleicons.org/mui/29B6F6" },
+  Vuetify: { light: "https://cdn.simpleicons.org/vuetify/1867C0", dark: "https://cdn.simpleicons.org/vuetify/42A5F5" },
+  Redux: { light: "https://cdn.simpleicons.org/redux/764ABC", dark: "https://cdn.simpleicons.org/redux/B39DDB" },
+  "Formik & Yup": { light: "https://cdn.simpleicons.org/react/087EA4", dark: "https://cdn.simpleicons.org/react/61DAFB" },
+  VeeValidate: { light: "https://cdn.simpleicons.org/vuedotjs/4FC08D", dark: "https://cdn.simpleicons.org/vuedotjs/4FC08D" },
+  "Vue Router": { light: "https://cdn.simpleicons.org/vuedotjs/4FC08D", dark: "https://cdn.simpleicons.org/vuedotjs/4FC08D" },
+  "Styled Components": { light: "https://cdn.simpleicons.org/styledcomponents/DB7093", dark: "https://cdn.simpleicons.org/styledcomponents/DB7093" },
+  "React Table": { light: "https://cdn.simpleicons.org/reacttable/FF4154", dark: "https://cdn.simpleicons.org/reacttable/FF4154" },
+  "React Filestack": { light: "https://cdn.simpleicons.org/react/087EA4", dark: "https://cdn.simpleicons.org/react/61DAFB" },
+  Axios: { light: "https://cdn.simpleicons.org/axios/5A29E4", dark: "https://cdn.simpleicons.org/axios/7C4DFF" },
+  "React i18next": { light: "https://cdn.simpleicons.org/i18next/26A69A", dark: "https://cdn.simpleicons.org/i18next/26A69A" },
+  "React Joyride": { light: "https://cdn.simpleicons.org/react/087EA4", dark: "https://cdn.simpleicons.org/react/61DAFB" },
+  "Vue Signature Pad": { light: "https://cdn.simpleicons.org/vuedotjs/4FC08D", dark: "https://cdn.simpleicons.org/vuedotjs/4FC08D" },
+  Jest: { light: "https://cdn.simpleicons.org/jest/C21325", dark: "https://cdn.simpleicons.org/jest/EF5350" },
+  "React Testing Library": { light: "https://cdn.simpleicons.org/testinglibrary/E33332", dark: "https://cdn.simpleicons.org/testinglibrary/E33332" },
+  GulpJS: { light: "https://cdn.simpleicons.org/gulp/CF4647", dark: "https://cdn.simpleicons.org/gulp/CF4647" },
+  NPM: { light: "https://cdn.simpleicons.org/npm/CB3837", dark: "https://cdn.simpleicons.org/npm/CB3837" },
+  Git: { light: "https://cdn.simpleicons.org/git/F05032", dark: "https://cdn.simpleicons.org/git/F05032" },
+  GitHub: { light: "https://cdn.simpleicons.org/github/181717", dark: "https://cdn.simpleicons.org/github/FFFFFF" },
+  Bitbucket: { light: "https://cdn.simpleicons.org/bitbucket/0052CC", dark: "https://cdn.simpleicons.org/bitbucket/2684FF" },
+  Prettier: { light: "https://cdn.simpleicons.org/prettier/F7B93E", dark: "https://cdn.simpleicons.org/prettier/F7B93E" },
+  ESLint: { light: "https://cdn.simpleicons.org/eslint/4B32C3", dark: "https://cdn.simpleicons.org/eslint/7C4DFF" },
+  Jira: { light: "https://cdn.simpleicons.org/jira/0052CC", dark: "https://cdn.simpleicons.org/jira/2684FF" },
 };
 
 const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "accent" }) => {
-  const iconUrl = skillIcons[name] || null;
+  const { theme } = useTheme();
+  const iconData = skillIcons[name] || null;
+  const iconUrl = iconData ? (theme === "dark" ? iconData.dark : iconData.light) : null;
 
   return (
     <motion.div
@@ -87,7 +89,26 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
 
       <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg bg-muted/50 p-1.5">
         {iconUrl ? (
-          <img src={iconUrl} alt={name} className="w-full h-full object-contain" loading="lazy" />
+          <img
+            src={iconUrl}
+            alt={name}
+            className="w-full h-full object-contain"
+            loading="lazy"
+            onError={(e) => {
+              // Fallback to initials if image fails
+              const target = e.currentTarget;
+              target.style.display = "none";
+              const parent = target.parentElement;
+              if (parent) {
+                const fallback = document.createElement("div");
+                fallback.className = `w-full h-full rounded-md flex items-center justify-center text-sm font-bold ${
+                  variant === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"
+                }`;
+                fallback.textContent = name.charAt(0);
+                parent.appendChild(fallback);
+              }
+            }}
+          />
         ) : (
           <div
             className={`w-full h-full rounded-md flex items-center justify-center text-sm font-bold ${

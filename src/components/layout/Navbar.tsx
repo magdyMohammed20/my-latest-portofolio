@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 
-
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
@@ -26,19 +25,30 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-2.5 group">
+          {/* Animated code-bracket logo */}
           <motion.div
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary flex items-center justify-center"
-            whileHover={{ rotate: 10, scale: 1.1 }}
+            className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center"
+            whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >
-            <span className="text-primary-foreground font-display font-black text-lg sm:text-xl leading-none">
-              M
+            {/* Gradient background */}
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary to-accent opacity-90" />
+            {/* Inner glow */}
+            <div className="absolute inset-[1px] rounded-[10px] bg-background/20 backdrop-blur-sm" />
+            {/* Text */}
+            <span className="relative z-10 font-mono font-black text-sm sm:text-base text-primary-foreground tracking-tighter">
+              {"<M/>"}
             </span>
           </motion.div>
-          <span className="text-lg font-display font-bold text-gradient tracking-tight hidden sm:inline">
-            Magdy
-          </span>
+          <div className="hidden sm:flex flex-col leading-none">
+            <span className="text-sm font-display font-bold text-foreground tracking-tight">
+              Magdy
+            </span>
+            <span className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">
+              Developer
+            </span>
+          </div>
         </Link>
 
         {/* Desktop */}
