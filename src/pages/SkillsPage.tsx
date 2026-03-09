@@ -68,26 +68,20 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
     <motion.div
       variants={cardVariants}
       whileHover={{
-        y: -4,
-        scale: 1.04,
-        transition: { duration: 0.2, ease: "easeOut" },
+        y: -6,
+        transition: { duration: 0.25, ease: "easeOut" },
       }}
       whileTap={{ scale: 0.97 }}
-      className={`relative group overflow-hidden rounded-xl border p-3 sm:p-4 flex flex-col items-center gap-2.5 text-center transition-colors duration-200 ${
-        variant === "primary"
-          ? "border-primary/15 bg-primary/[0.03] hover:border-primary/40 hover:bg-primary/[0.08]"
-          : "border-accent/15 bg-accent/[0.03] hover:border-accent/40 hover:bg-accent/[0.08]"
-      }`}
+      className="relative group overflow-hidden rounded-2xl border border-border/20 bg-card/40 backdrop-blur-md hover:border-primary/30 p-3 sm:p-4 flex flex-col items-center gap-2.5 text-center transition-all duration-300"
     >
-      <div
-        className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
-          variant === "primary"
-            ? "bg-gradient-to-br from-primary/10 via-transparent to-transparent"
-            : "bg-gradient-to-br from-accent/10 via-transparent to-transparent"
-        }`}
-      />
+      {/* Top gradient strip */}
+      <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${
+        variant === "primary"
+          ? "from-primary via-accent to-primary"
+          : "from-accent via-primary to-accent"
+      }`} />
 
-      <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg bg-muted/50 p-1.5">
+      <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg bg-background/80 border border-border/30 p-1.5">
         {iconUrl ? (
           <img
             src={iconUrl}
@@ -95,7 +89,6 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
             className="w-full h-full object-contain"
             loading="lazy"
             onError={(e) => {
-              // Fallback to initials if image fails
               const target = e.currentTarget;
               target.style.display = "none";
               const parent = target.parentElement;
@@ -127,6 +120,11 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
       >
         {name}
       </span>
+
+      {/* Hover corner glow */}
+      <div className={`absolute -bottom-6 -right-6 w-20 h-20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+        variant === "primary" ? "bg-primary/10" : "bg-accent/10"
+      }`} />
     </motion.div>
   );
 };

@@ -41,10 +41,13 @@ const ProjectsPage = () => {
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.2, ease: "easeOut" } }}
+                whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
                 whileTap={{ scale: 0.98 }}
-                className="group block rounded-2xl overflow-hidden border border-border/30 bg-card hover:border-primary/25 transition-colors duration-200 flex flex-col"
+                className="group relative block rounded-2xl overflow-hidden border border-border/20 bg-card/40 backdrop-blur-md hover:border-primary/30 transition-all duration-300 flex flex-col"
               >
+                {/* Top gradient strip */}
+                <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary opacity-40 group-hover:opacity-100 transition-opacity duration-300" />
+
                 <div className="aspect-[16/10] overflow-hidden relative">
                   <LazyImage
                     src={project.image}
@@ -67,6 +70,9 @@ const ProjectsPage = () => {
                     <ArrowUpRight size={11} />
                   </div>
                 </div>
+
+                {/* Hover corner glow */}
+                <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-primary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </motion.a>
             ))}
           </div>
