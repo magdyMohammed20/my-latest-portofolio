@@ -24,7 +24,7 @@ const cardVariants = {
 // Theme-aware icons: provide both light and dark URLs where needed
 const skillIcons: Record<string, { light: string; dark: string }> = {
   HTML: { light: "https://cdn.simpleicons.org/html5/E34F26", dark: "https://cdn.simpleicons.org/html5/E34F26" },
-  CSS: { light: "https://cdn.simpleicons.org/css3/1572B6", dark: "https://cdn.simpleicons.org/css3/1572B6" },
+  CSS: { light: "https://cdn.simpleicons.org/css/1572B6", dark: "https://cdn.simpleicons.org/css/1572B6" },
   JavaScript: { light: "https://cdn.simpleicons.org/javascript/F7DF1E", dark: "https://cdn.simpleicons.org/javascript/F7DF1E" },
   PugJS: { light: "https://cdn.simpleicons.org/pug/A86454", dark: "https://cdn.simpleicons.org/pug/DBA58C" },
   SASS: { light: "https://cdn.simpleicons.org/sass/CC6699", dark: "https://cdn.simpleicons.org/sass/CC6699" },
