@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import PageTransition from "@/components/layout/PageTransition";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
 import heroIllustration from "@/assets/hero-illustration.png";
-import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
 const roles = ["Front End Developer", "React Specialist", "UI Engineer", "Vue.js Developer"];
 
