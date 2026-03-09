@@ -26,17 +26,16 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <motion.img
-            src={navLogo}
-            alt="Magdy"
-            className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+        <Link to="/" className="flex items-center group">
+          <motion.div
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary flex items-center justify-center"
             whileHover={{ scale: 1.1, rotate: -8 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          />
-          <span className="text-lg font-display font-bold text-foreground tracking-tight hidden sm:inline">
-            Magdy
-          </span>
+          >
+            <span className="font-display font-black text-xl sm:text-2xl text-primary-foreground leading-none tracking-tighter">
+              M
+            </span>
+          </motion.div>
         </Link>
 
         {/* Desktop */}
