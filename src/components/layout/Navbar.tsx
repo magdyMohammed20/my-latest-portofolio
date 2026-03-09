@@ -31,7 +31,7 @@ const Navbar = () => {
           <motion.img
             src={navLogo}
             alt="Magdy Mohammed Logo"
-            className="w-9 h-9 sm:w-10 sm:h-10 object-contain"
+            className="w-11 h-11 sm:w-12 sm:h-12 object-contain brightness-0 invert dark:invert opacity-90"
             whileHover={{ scale: 1.1, rotate: -8 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           />
