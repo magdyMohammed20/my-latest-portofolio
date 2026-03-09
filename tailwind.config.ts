@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter Tight", "sans-serif"],
-        display: ["Bricolage Grotesque", "sans-serif"],
+        sans: ["Outfit", "sans-serif"],
+        display: ["Unbounded", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
