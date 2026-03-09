@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Figtree", "sans-serif"],
-        display: ["Geologica", "sans-serif"],
+        sans: ["Be Vietnam Pro", "sans-serif"],
+        display: ["Lexend", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
