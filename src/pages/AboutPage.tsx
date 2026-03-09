@@ -18,7 +18,7 @@ const AboutPage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="about" />
-      <div className="min-h-[calc(100vh-64px)] flex items-center py-10 sm:py-16">
+      <div className="h-[calc(100vh-64px)] flex items-center">
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <motion.div
             className="max-w-3xl mx-auto"
@@ -35,7 +35,7 @@ const AboutPage = () => {
 
             <motion.h1
               variants={fadeUp}
-              className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mt-4 mb-6 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mt-3 mb-4 leading-tight"
             >
               Crafting digital
               <br />
@@ -44,12 +44,12 @@ const AboutPage = () => {
 
             <motion.p
               variants={fadeUp}
-              className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-8"
+              className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6"
             >
               {personalInfo.bio}
             </motion.p>
 
-            <motion.div variants={fadeUp} className="flex gap-3 mb-8">
+            <motion.div variants={fadeUp} className="flex gap-3 mb-6">
               {socialIcons.map(({ icon: Icon, href, label }, i) => (
                 <motion.a
                   key={label}
