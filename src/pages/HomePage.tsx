@@ -11,8 +11,6 @@ import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
 const roles = ["Front End Developer", "React Specialist", "UI Engineer", "Vue.js Developer"];
 
-const techStack = ["React", "Vue.js", "Next.js", "TypeScript", "Tailwind"];
-
 const HomePage = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
