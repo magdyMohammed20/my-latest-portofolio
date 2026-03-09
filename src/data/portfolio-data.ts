@@ -1,4 +1,9 @@
 import { Github, Linkedin, Globe } from "lucide-react";
+import companyElaraby from "@/assets/company-elaraby.png";
+import companyMostaql from "@/assets/company-mostaql.png";
+import companyLeadsmart from "@/assets/company-leadsmart.png";
+import companyAsset from "@/assets/company-asset.png";
+import companySamvalley from "@/assets/company-samvalley.png";
 
 export const personalInfo = {
   name: "Magdy Mohammed",
@@ -46,6 +51,7 @@ export interface Experience {
   role: string;
   period: string;
   description: string;
+  logo: string;
 }
 
 export const experienceData: Experience[] = [
@@ -54,30 +60,35 @@ export const experienceData: Experience[] = [
     role: "Summer Training",
     period: "2020",
     description: "Summer training program gaining hands-on experience in software development practices.",
+    logo: companyElaraby,
   },
   {
     company: "Freelance (Mostaql)",
     role: "Freelance Front End Developer",
     period: "2020 – 2022",
     description: "Worked on 3 different projects on Mostaql using PHP, HTML, CSS, JS, Bootstrap. Also built 7 small projects including invitations, cars, and plants websites.",
+    logo: companyMostaql,
   },
   {
     company: "Leads Mart",
     role: "Front End Developer",
     period: "Apr 2022 – Mar 2023",
     description: "Developed React.js/Material UI interfaces. Managed API data flow. Integrated Facebook Graph APIs & SDK. Implemented authentication/authorization with Formik/Yup validation and React Router v6.",
+    logo: companyLeadsmart,
   },
   {
     company: "ASSET Technology Group",
     role: "Senior Front End Developer",
     period: "Feb 2023 – Present (Full Time)",
     description: "Developed Vue.js/Vuetify UIs. Managed API for seamless data flow. Used VeeValidate for forms, vue-router for routing. Handled file uploaders, electronic signatures in PDFs, and Hijri/Georgian date conversions.",
+    logo: companyAsset,
   },
   {
     company: "SamValley",
     role: "Front End Developer",
     period: "Mar 2024 – Mar 2025 (Part Time)",
     description: "Developed user-facing features using React.js and Next.js. Utilized RESTful and GraphQL APIs. Optimized applications for speed and scalability. Applied responsive design principles across devices.",
+    logo: companySamvalley,
   },
 ];
 

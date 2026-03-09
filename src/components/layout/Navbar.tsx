@@ -25,37 +25,30 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          {/* Terminal-style logo */}
+        <Link to="/" className="flex items-center gap-2 group">
+          {/* Stacked monogram logo */}
           <motion.div
-            className="relative flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg border border-primary/30 bg-primary/10"
-            whileHover={{ scale: 1.08, borderColor: "hsl(var(--primary))" }}
+            className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden"
+            whileHover={{ scale: 1.1, rotate: -5 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >
-            <motion.span
-              className="text-accent font-mono font-bold text-base sm:text-lg leading-none"
-              animate={{ opacity: [1, 0.4, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              &gt;
-            </motion.span>
-            <span className="text-primary font-mono font-black text-base sm:text-lg leading-none tracking-tight">
-              M
-            </span>
-            <motion.span
-              className="w-[2px] h-4 sm:h-5 bg-primary rounded-full ml-0.5"
-              animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.6, repeat: Infinity, repeatType: "reverse" }}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent" />
+            <div className="relative w-full h-full flex items-center justify-center">
+              <span className="font-display font-black text-xl sm:text-2xl text-primary-foreground leading-none tracking-tighter">
+                M
+              </span>
+            </div>
+            {/* Shine effect */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+              initial={{ x: "-100%" }}
+              animate={{ x: "200%" }}
+              transition={{ duration: 2, repeat: Infinity, repeatDelay: 3, ease: "easeInOut" }}
             />
           </motion.div>
-          <div className="hidden sm:flex flex-col leading-none">
-            <span className="text-sm font-display font-bold text-foreground tracking-tight">
-              Magdy
-            </span>
-            <span className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">
-              Developer
-            </span>
-          </div>
+          <span className="text-lg font-display font-bold text-foreground tracking-tight hidden sm:inline">
+            Magdy
+          </span>
         </Link>
 
         {/* Desktop */}
