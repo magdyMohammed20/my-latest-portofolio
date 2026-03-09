@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Manrope", "sans-serif"],
-        display: ["Plus Jakarta Sans", "sans-serif"],
+        sans: ["Figtree", "sans-serif"],
+        display: ["Geologica", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
