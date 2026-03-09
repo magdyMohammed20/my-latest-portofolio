@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, MapPin, Mail } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { personalInfo, socialIcons } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
 import PageTransition from "@/components/layout/PageTransition";
+import AnimatedBackground from "@/components/layout/AnimatedBackground";
+import heroIllustration from "@/assets/hero-illustration.png";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
 const roles = ["Front End Developer", "React Specialist", "UI Engineer", "Vue.js Developer"];
