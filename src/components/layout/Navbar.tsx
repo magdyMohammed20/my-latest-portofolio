@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
+import navLogo from "@/assets/nav-logo.png";
 
 
 const navLinks = [
@@ -27,15 +28,13 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center group">
-          <motion.div
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary flex items-center justify-center"
+          <motion.img
+            src={navLogo}
+            alt="Magdy Mohammed Logo"
+            className="w-9 h-9 sm:w-10 sm:h-10 object-contain"
             whileHover={{ scale: 1.1, rotate: -8 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          >
-            <span className="font-display font-black text-xl sm:text-2xl text-primary-foreground leading-none tracking-tighter">
-              M
-            </span>
-          </motion.div>
+          />
         </Link>
 
         {/* Desktop */}
