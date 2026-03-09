@@ -60,14 +60,14 @@ export const experienceData: Experience[] = [
     role: "Summer Training",
     period: "2020",
     description: "Summer training program gaining hands-on experience in software development practices.",
-    logo: companyMostaql,
+    logo: companyElaraby,
   },
   {
     company: "Freelance (Mostaql)",
     role: "Freelance Front End Developer",
     period: "2020 – 2022",
     description: "Worked on 3 different projects on Mostaql using PHP, HTML, CSS, JS, Bootstrap. Also built 7 small projects including invitations, cars, and plants websites.",
-    logo: companyElaraby,
+    logo: companyMostaql,
   },
   {
     company: "Leads Mart",
