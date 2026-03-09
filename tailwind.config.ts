@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Outfit", "sans-serif"],
-        display: ["Unbounded", "sans-serif"],
+        sans: ["DM Sans", "sans-serif"],
+        display: ["Instrument Serif", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
