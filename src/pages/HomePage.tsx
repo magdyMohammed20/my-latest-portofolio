@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { personalInfo, socialIcons } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
@@ -39,79 +39,104 @@ const HomePage = () => {
   return (
     <PageTransition>
       <AnimatedBackground variant="home" />
-      <div className="h-[calc(100vh-80px)] flex items-center relative overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left column */}
-            <div>
-              {/* Greeting */}
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1, duration: 0.5 }}
-                className="text-muted-foreground text-sm mb-6 flex items-center gap-2"
+      <div className="h-[calc(100vh-80px)] flex flex-col relative overflow-hidden">
+        {/* Main content area */}
+        <div className="flex-1 flex items-center">
+          <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-6xl">
+            {/* Centered hero with illustration behind */}
+            <div className="relative flex flex-col items-center text-center">
+              {/* Illustration floating behind text on desktop */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 0.15, scale: 1 }}
+                transition={{ delay: 0.2, duration: 1.2 }}
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none hidden md:block"
               >
-                <span className="inline-block w-8 h-px bg-accent" />
-                Hey there, I'm
-              </motion.p>
+                <motion.img
+                  animate={{ y: [0, -15, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  src={heroIllustration}
+                  alt=""
+                  className="w-full h-full object-contain"
+                />
+              </motion.div>
 
-              {/* Name */}
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
+              {/* Status */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="text-5xl sm:text-6xl md:text-7xl font-display font-black leading-[1.1] tracking-tight mb-4"
+                transition={{ delay: 0.1, duration: 0.5 }}
+                className="flex items-center gap-2 mb-8"
               >
-                Magdy
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                </span>
+                <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">
+                  Open to work
+                </span>
+              </motion.div>
+
+              {/* Name - massive */}
+              <motion.h1
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className="relative text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-display font-black tracking-tighter leading-[0.9] mb-6"
+              >
+                <span className="text-foreground">Magdy</span>
                 <br />
                 <span className="text-gradient">Mohammed</span>
               </motion.h1>
 
-              {/* Typing */}
+              {/* Role typing */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-                className="text-lg sm:text-xl text-muted-foreground mb-8 h-8"
+                transition={{ delay: 0.7, duration: 0.5 }}
+                className="relative mb-10"
               >
-                <span className="text-foreground font-medium">{displayText}</span>
-                <motion.span
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse" }}
-                  className="text-primary ml-0.5"
-                >
-                  ▌
-                </motion.span>
+                <div className="flex items-center gap-3 text-lg sm:text-xl">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: 40 }}
+                    transition={{ delay: 0.8, duration: 0.4 }}
+                    className="h-px bg-primary overflow-hidden"
+                  />
+                  <span className="text-foreground font-medium">{displayText}</span>
+                  <motion.span
+                    animate={{ opacity: [1, 0] }}
+                    transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse" }}
+                    className="text-primary"
+                  >
+                    ▌
+                  </motion.span>
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: 40 }}
+                    transition={{ delay: 0.8, duration: 0.4 }}
+                    className="h-px bg-primary overflow-hidden"
+                  />
+                </div>
               </motion.div>
-
-              {/* Bio */}
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.75 }}
-                className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-md"
-              >
-                Building polished, performant web experiences with modern frameworks.
-                4+ years turning designs into pixel-perfect reality.
-              </motion.p>
 
               {/* CTAs */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9, duration: 0.5 }}
-                className="flex flex-wrap gap-3 mb-8"
+                className="flex flex-wrap gap-3 justify-center mb-10"
               >
-                <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
-                  <Button size="lg" className="font-display font-bold text-sm rounded-xl" asChild>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                  <Button size="lg" className="font-display font-bold text-sm rounded-full px-8" asChild>
                     <Link to="/projects">
-                      See Projects
+                      View Projects
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
-                  <Button size="lg" variant="outline" className="font-display font-bold text-sm rounded-xl" asChild>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                  <Button size="lg" variant="outline" className="font-display font-bold text-sm rounded-full px-8" asChild>
                     <a href={personalInfo.cvUrl} target="_blank" rel="noopener noreferrer">
                       <Download className="mr-2 h-4 w-4" />
                       Resume
@@ -119,55 +144,64 @@ const HomePage = () => {
                   </Button>
                 </motion.div>
               </motion.div>
+            </div>
+          </div>
+        </div>
 
-              {/* Social row */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.1 }}
-                className="flex items-center gap-3"
-              >
+        {/* Bottom bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.6 }}
+          className="relative z-10 border-t border-border/10"
+        >
+          <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+            <div className="flex items-center justify-between py-5">
+              {/* Social links */}
+              <div className="flex items-center gap-3">
                 {socialIcons.map((social, i) => (
                   <motion.a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200"
-                    whileHover={{ y: -3 }}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.2 + i * 0.08 }}
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200"
+                    whileHover={{ y: -2 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.3 + i * 0.1 }}
                     aria-label={social.label}
                   >
-                    <social.icon size={17} />
+                    <social.icon size={18} />
                   </motion.a>
                 ))}
+              </div>
+
+              {/* Quick stats */}
+              <div className="hidden sm:flex items-center gap-8">
+                {[
+                  { val: "5+", label: "Years" },
+                  { val: "50+", label: "Projects" },
+                  { val: "14+", label: "Technologies" },
+                ].map((s) => (
+                  <div key={s.label} className="flex items-center gap-2">
+                    <span className="text-sm font-display font-black text-gradient">{s.val}</span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{s.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Scroll hint */}
+              <motion.div
+                animate={{ y: [0, 4, 0] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="flex items-center gap-1 text-muted-foreground/50"
+              >
+                <ChevronDown size={16} />
               </motion.div>
             </div>
-
-            {/* Right column: Hero illustration */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:flex items-center justify-center"
-            >
-              <motion.div
-                animate={{ y: [0, -12, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="relative"
-              >
-                <div className="absolute inset-0 rounded-3xl bg-primary/20 blur-3xl -z-10 scale-90" />
-                <img
-                  src={heroIllustration}
-                  alt="Developer illustration"
-                  className="w-full max-w-md rounded-3xl"
-                />
-              </motion.div>
-            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </PageTransition>
   );
