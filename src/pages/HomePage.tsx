@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin, Globe, Code2, Layers, Zap } from "lucide-react";
+import { ArrowRight, Download, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { personalInfo, socialIcons } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
@@ -8,18 +8,6 @@ import PageTransition from "@/components/layout/PageTransition";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
 
 const roles = ["Front End Developer", "React Specialist", "UI Engineer", "Vue.js Developer"];
-
-const stats = [
-  { value: "5+", label: "Years Exp." },
-  { value: "50+", label: "Projects" },
-  { value: "14+", label: "Tech Stack" },
-];
-
-const floatingIcons = [
-  { icon: Code2, x: "10%", y: "20%", delay: 0 },
-  { icon: Layers, x: "85%", y: "15%", delay: 0.5 },
-  { icon: Zap, x: "75%", y: "75%", delay: 1 },
-];
 
 const HomePage = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -47,189 +35,215 @@ const HomePage = () => {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIndex]);
 
+  const letterVariants = {
+    hidden: { opacity: 0, y: 80, rotateX: 90 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      transition: {
+        delay: 0.4 + i * 0.04,
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }),
+  };
+
+  const firstName = "Magdy";
+  const lastName = "Mohammed";
+
   return (
     <PageTransition>
       <AnimatedBackground variant="home" />
       <div className="h-[calc(100vh-80px)] flex items-center relative overflow-hidden">
-        {/* Floating decorative icons */}
-        {floatingIcons.map((item, i) => (
-          <motion.div
-            key={i}
-            className="absolute hidden md:block text-primary/10"
-            style={{ left: item.x, top: item.y }}
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 10, -10, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              delay: item.delay,
-              ease: "easeInOut",
-            }}
-          >
-            <item.icon size={40} />
-          </motion.div>
-        ))}
+        {/* Large decorative letter */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.03 }}
+          transition={{ delay: 0.5, duration: 1.5 }}
+          className="absolute -right-20 top-1/2 -translate-y-1/2 text-[40rem] font-display font-black text-foreground select-none pointer-events-none leading-none hidden lg:block"
+        >
+          M
+        </motion.div>
 
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid lg:grid-cols-[1fr,auto] gap-12 lg:gap-20 items-center">
-            {/* Left: Main content */}
-            <div className="space-y-8">
-              {/* Status badge */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1, duration: 0.5 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/5"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-                </span>
-                <span className="text-accent text-xs font-semibold tracking-wide uppercase">
-                  Available for hire
-                </span>
-              </motion.div>
-
-              {/* Name with staggered reveal */}
-              <div className="space-y-2">
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
-                  className="text-muted-foreground text-sm sm:text-base font-medium tracking-widest uppercase"
-                >
-                  Hello, I'm
-                </motion.p>
-                <motion.h1
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black leading-[1.15] tracking-tight"
-                >
-                  <span className="block text-foreground">Magdy</span>
-                  <span className="block text-gradient">Mohammed</span>
-                </motion.h1>
-              </div>
-
-              {/* Typing role */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                className="flex items-center gap-3"
-              >
-                <div className="h-px w-8 bg-primary/50" />
-                <div className="text-base sm:text-lg md:text-xl text-muted-foreground font-light">
-                  <span className="text-accent font-mono">&lt;</span>
-                  <span className="text-foreground font-medium">{displayText}</span>
-                  <motion.span
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse" }}
-                    className="text-primary font-mono"
-                  >
-                    |
-                  </motion.span>
-                  <span className="text-accent font-mono">/&gt;</span>
-                </div>
-              </motion.div>
-
-              {/* CTA buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="flex flex-wrap gap-3 pt-2"
-              >
-                <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                  <Button size="lg" className="font-display font-bold text-sm px-7" asChild>
-                    <Link to="/projects">
-                      View My Work
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
-                  <Button size="lg" variant="outline" className="font-display font-bold text-sm px-7" asChild>
-                    <a href={personalInfo.cvUrl} target="_blank" rel="noopener noreferrer">
-                      <Download className="mr-2 h-4 w-4" />
-                      Download CV
-                    </a>
-                  </Button>
-                </motion.div>
-              </motion.div>
-
-              {/* Social links */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                className="flex items-center gap-4 pt-2"
-              >
-                {socialIcons.map((social, i) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-200"
-                    whileHover={{ y: -3, scale: 1.1 }}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.1 + i * 0.1 }}
-                    aria-label={social.label}
-                  >
-                    <social.icon size={18} />
-                  </motion.a>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Right: Stats card */}
+          {/* Top line: role badge + social */}
+          <div className="flex items-center justify-between mb-12 sm:mb-16">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, x: 40 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:flex flex-col gap-5"
+              initial={{ opacity: 0, width: 0 }}
+              animate={{ opacity: 1, width: "auto" }}
+              transition={{ delay: 0.1, duration: 0.6 }}
+              className="flex items-center gap-3 overflow-hidden"
             >
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, x: 30 }}
+              <div className="h-px w-12 bg-accent" />
+              <span className="text-accent text-[10px] sm:text-xs font-bold tracking-[0.35em] uppercase whitespace-nowrap">
+                Frontend Developer
+              </span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+              className="hidden sm:flex items-center gap-2"
+            >
+              {socialIcons.map((social, i) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full border border-border/30 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all duration-200"
+                  whileHover={{ scale: 1.15 }}
+                  initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.8 + i * 0.15, duration: 0.5 }}
-                  whileHover={{ x: -5, transition: { duration: 0.2 } }}
-                  className="group relative overflow-hidden rounded-2xl border border-border/20 bg-card/40 backdrop-blur-md p-6 w-52"
+                  transition={{ delay: 0.9 + i * 0.1 }}
+                  aria-label={social.label}
                 >
-                  <div className="h-0.5 w-full absolute top-0 left-0 bg-gradient-to-r from-primary to-accent opacity-30 group-hover:opacity-100 transition-opacity duration-300" />
-                  <p className="text-3xl sm:text-4xl font-display font-black text-gradient mb-1">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest font-medium">
-                    {stat.label}
-                  </p>
-                  <div className="absolute -bottom-4 -right-4 w-16 h-16 rounded-full bg-primary/5 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </motion.div>
+                  <social.icon size={15} />
+                </motion.a>
               ))}
             </motion.div>
           </div>
+
+          {/* Name: letter-by-letter animation */}
+          <div className="mb-6">
+            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-black tracking-tighter leading-[1.1]">
+              <span className="block overflow-hidden">
+                {firstName.split("").map((char, i) => (
+                  <motion.span
+                    key={`first-${i}`}
+                    custom={i}
+                    variants={letterVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="inline-block text-foreground"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+              <span className="block overflow-hidden">
+                {lastName.split("").map((char, i) => (
+                  <motion.span
+                    key={`last-${i}`}
+                    custom={i + firstName.length}
+                    variants={letterVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="inline-block text-gradient"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+            </h1>
+          </div>
+
+          {/* Typing role */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.5 }}
+            className="mb-10 sm:mb-14"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-card/50 backdrop-blur-sm border border-border/20">
+              <span className="text-accent font-mono text-sm">{`{`}</span>
+              <span className="text-foreground font-medium text-sm sm:text-base">{displayText}</span>
+              <motion.span
+                animate={{ opacity: [1, 0] }}
+                transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse" }}
+                className="text-primary font-mono"
+              >
+                _
+              </motion.span>
+              <span className="text-accent font-mono text-sm">{`}`}</span>
+            </div>
+          </motion.div>
+
+          {/* Bottom section: CTA + Quick info */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-10"
+          >
+            {/* Buttons */}
+            <div className="flex gap-3">
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Button size="lg" className="font-display font-bold text-sm rounded-xl px-7" asChild>
+                  <Link to="/projects">
+                    View Work
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Button size="lg" variant="outline" className="font-display font-bold text-sm rounded-xl px-7" asChild>
+                  <a href={personalInfo.cvUrl} target="_blank" rel="noopener noreferrer">
+                    <Download className="mr-2 h-4 w-4" />
+                    CV
+                  </a>
+                </Button>
+              </motion.div>
+            </div>
+
+            {/* Divider */}
+            <div className="hidden sm:block h-10 w-px bg-border/30" />
+
+            {/* Quick stats inline */}
+            <div className="flex items-center gap-6 sm:gap-8">
+              {[
+                { val: "5+", label: "Years" },
+                { val: "50+", label: "Projects" },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.3 + i * 0.1 }}
+                  className="text-center"
+                >
+                  <p className="text-xl sm:text-2xl font-display font-black text-gradient leading-none">
+                    {s.val}
+                  </p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-1">
+                    {s.label}
+                  </p>
+                </motion.div>
+              ))}
+
+              {/* Hire link */}
+              <motion.a
+                href={personalInfo.hireUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.5 }}
+                whileHover={{ scale: 1.05 }}
+                className="flex items-center gap-1 text-primary text-xs font-bold uppercase tracking-wider hover:underline underline-offset-4"
+              >
+                Hire Me
+                <ArrowUpRight size={14} />
+              </motion.a>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Bottom scroll indicator */}
+        {/* Bottom scroll hint */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          animate={{ opacity: 0.5 }}
+          transition={{ delay: 2 }}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
+          <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Scroll</span>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-5 h-8 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-1"
-          >
-            <motion.div className="w-1 h-1.5 rounded-full bg-primary" />
-          </motion.div>
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-px h-6 bg-gradient-to-b from-primary/60 to-transparent"
+          />
         </motion.div>
       </div>
     </PageTransition>
