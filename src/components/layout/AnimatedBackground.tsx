@@ -12,15 +12,6 @@ const palettes: Record<string, string[]> = {
   projects: ["80,200,180", "120,130,255"],
 };
 
-interface WaveLayer {
-  amplitude: number;
-  frequency: number;
-  speed: number;
-  offsetY: number;
-  color: string;
-  alpha: number;
-}
-
 const AnimatedBackground = ({ variant = "home" }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animRef = useRef<number>(0);
@@ -36,7 +27,6 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
     const colors = palettes[variant] || palettes.home;
     const isHome = variant === "home";
 
-    // Soft orbs for all pages
     const orbs = colors.map((c, i) => ({
       x: w * (0.2 + i * 0.3),
       y: h * (0.25 + i * 0.25),
@@ -45,37 +35,40 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
       phase: i * 2.5,
     }));
 
-    // Home-exclusive: flowing wave layers
-    const waves: WaveLayer[] = isHome
-      ? [
-          { amplitude: 40, frequency: 0.008, speed: 0.015, offsetY: h * 0.55, color: colors[0], alpha: 0.04 },
-          { amplitude: 30, frequency: 0.012, speed: -0.01, offsetY: h * 0.6, color: colors[1], alpha: 0.035 },
-          { amplitude: 50, frequency: 0.006, speed: 0.008, offsetY: h * 0.65, color: colors[2] || colors[0], alpha: 0.03 },
-          { amplitude: 25, frequency: 0.015, speed: -0.02, offsetY: h * 0.45, color: colors[0], alpha: 0.025 },
-        ]
-      : [];
-
-    // Home-exclusive: floating dots
-    const dots = isHome
-      ? Array.from({ length: 40 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          baseSize: Math.random() * 2.5 + 1,
-          speed: Math.random() * 0.4 + 0.1,
-          drift: Math.random() * Math.PI * 2,
-          color: colors[Math.floor(Math.random() * colors.length)],
-        }))
+    // Home: mesh grid nodes
+    const cols = 14;
+    const rows = 10;
+    const nodes = isHome
+      ? Array.from({ length: cols * rows }, (_, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          return {
+            baseX: (col / (cols - 1)) * w,
+            baseY: (row / (rows - 1)) * h,
+            x: 0,
+            y: 0,
+            phase: col * 0.4 + row * 0.6,
+          };
+        })
       : [];
 
     const handleResize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
+      if (isHome) {
+        nodes.forEach((n, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          n.baseX = (col / (cols - 1)) * w;
+          n.baseY = (row / (rows - 1)) * h;
+        });
+      }
     };
     window.addEventListener("resize", handleResize);
 
     let t = 0;
     const draw = () => {
-      t += 0.003;
+      t += 0.004;
       ctx.clearRect(0, 0, w, h);
 
       // Orbs (all pages)
@@ -83,69 +76,64 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
         const ox = orb.x + Math.sin(t * 0.4 + orb.phase) * w * 0.1;
         const oy = orb.y + Math.cos(t * 0.3 + orb.phase) * h * 0.08;
         const pulse = orb.r + Math.sin(t * 0.5 + orb.phase) * orb.r * 0.1;
-
         const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, pulse);
         grad.addColorStop(0, `rgba(${orb.color}, 0.06)`);
         grad.addColorStop(0.5, `rgba(${orb.color}, 0.025)`);
         grad.addColorStop(1, `rgba(${orb.color}, 0)`);
-
         ctx.beginPath();
         ctx.arc(ox, oy, pulse, 0, Math.PI * 2);
         ctx.fillStyle = grad;
         ctx.fill();
       }
 
-      // Home: flowing aurora waves
+      // Home: animated mesh grid
       if (isHome) {
-        for (const wave of waves) {
-          ctx.beginPath();
-          ctx.moveTo(0, h);
-
-          for (let x = 0; x <= w; x += 3) {
-            const y =
-              wave.offsetY +
-              Math.sin(x * wave.frequency + t * wave.speed * 60) * wave.amplitude +
-              Math.sin(x * wave.frequency * 0.5 + t * wave.speed * 30) * wave.amplitude * 0.5;
-            ctx.lineTo(x, y);
-          }
-
-          ctx.lineTo(w, h);
-          ctx.closePath();
-
-          const grad = ctx.createLinearGradient(0, wave.offsetY - wave.amplitude, 0, h);
-          grad.addColorStop(0, `rgba(${wave.color}, ${wave.alpha})`);
-          grad.addColorStop(0.5, `rgba(${wave.color}, ${wave.alpha * 0.4})`);
-          grad.addColorStop(1, `rgba(${wave.color}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.fill();
+        // Update positions
+        for (const n of nodes) {
+          n.x = n.baseX + Math.sin(t * 1.2 + n.phase) * 18 + Math.cos(t * 0.8 + n.phase * 0.7) * 10;
+          n.y = n.baseY + Math.cos(t * 1.0 + n.phase) * 14 + Math.sin(t * 0.6 + n.phase * 1.3) * 8;
         }
 
-        // Floating luminous dots
-        for (const dot of dots) {
-          dot.y -= dot.speed;
-          dot.x += Math.sin(t * 2 + dot.drift) * 0.3;
+        // Draw grid lines
+        ctx.lineWidth = 0.6;
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            const idx = row * cols + col;
+            const n = nodes[idx];
+            const progress = (col / cols + row / rows) / 2;
+            const c = progress < 0.5 ? colors[0] : colors[1];
+            const alpha = 0.04 + Math.sin(t + n.phase) * 0.02;
 
-          if (dot.y < -10) {
-            dot.y = h + 10;
-            dot.x = Math.random() * w;
+            // Horizontal
+            if (col < cols - 1) {
+              const next = nodes[idx + 1];
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(next.x, next.y);
+              ctx.strokeStyle = `rgba(${c}, ${alpha})`;
+              ctx.stroke();
+            }
+            // Vertical
+            if (row < rows - 1) {
+              const below = nodes[idx + cols];
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(below.x, below.y);
+              ctx.strokeStyle = `rgba(${c}, ${alpha})`;
+              ctx.stroke();
+            }
           }
+        }
 
-          const glow = dot.baseSize + Math.sin(t * 3 + dot.drift) * 0.8;
-          const alpha = 0.15 + Math.sin(t * 2 + dot.drift) * 0.1;
+        // Draw intersection dots
+        for (const n of nodes) {
+          const glow = 1.5 + Math.sin(t * 2 + n.phase) * 0.8;
+          const alpha = 0.12 + Math.sin(t * 1.5 + n.phase) * 0.06;
+          const c = colors[Math.floor((n.phase * 10) % colors.length)];
 
-          // Outer glow
-          const grad = ctx.createRadialGradient(dot.x, dot.y, 0, dot.x, dot.y, glow * 4);
-          grad.addColorStop(0, `rgba(${dot.color}, ${alpha * 0.5})`);
-          grad.addColorStop(1, `rgba(${dot.color}, 0)`);
           ctx.beginPath();
-          ctx.arc(dot.x, dot.y, glow * 4, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          // Core dot
-          ctx.beginPath();
-          ctx.arc(dot.x, dot.y, glow, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${dot.color}, ${alpha})`;
+          ctx.arc(n.x, n.y, glow, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${c}, ${alpha})`;
           ctx.fill();
         }
       }
@@ -154,7 +142,6 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
     };
 
     animRef.current = requestAnimationFrame(draw);
-
     return () => {
       cancelAnimationFrame(animRef.current);
       window.removeEventListener("resize", handleResize);
