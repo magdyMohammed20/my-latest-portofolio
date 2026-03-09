@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Be Vietnam Pro", "sans-serif"],
-        display: ["Lexend", "sans-serif"],
+        sans: ["Nunito Sans", "sans-serif"],
+        display: ["Urbanist", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
