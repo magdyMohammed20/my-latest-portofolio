@@ -12,8 +12,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["General Sans", "sans-serif"],
-        display: ["Satoshi", "sans-serif"],
+        sans: ["Cabinet Grotesk", "sans-serif"],
+        display: ["Clash Display", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
