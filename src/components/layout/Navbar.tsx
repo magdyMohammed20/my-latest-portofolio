@@ -26,20 +26,37 @@ const Navbar = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
-          {/* Animated code-bracket logo */}
+          {/* Hexagonal dev logo */}
           <motion.div
             className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center"
-            whileHover={{ scale: 1.1 }}
-            transition={{ type: "spring", stiffness: 300, damping: 15 }}
+            whileHover={{ rotate: 360, scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 200, damping: 12 }}
           >
-            {/* Gradient background */}
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary to-accent opacity-90" />
-            {/* Inner glow */}
-            <div className="absolute inset-[1px] rounded-[10px] bg-background/20 backdrop-blur-sm" />
-            {/* Text */}
-            <span className="relative z-10 font-mono font-black text-sm sm:text-base text-primary-foreground tracking-tighter">
-              {"<M/>"}
-            </span>
+            <svg viewBox="0 0 40 40" className="w-full h-full" fill="none">
+              {/* Hex shape */}
+              <path
+                d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z"
+                className="fill-primary stroke-primary"
+                strokeWidth="1.5"
+              />
+              {/* Inner hex cutout */}
+              <path
+                d="M20 7 L31 13 L31 27 L20 33 L9 27 L9 13 Z"
+                className="fill-background/30"
+              />
+              {/* Code brackets */}
+              <text
+                x="20"
+                y="24"
+                textAnchor="middle"
+                className="fill-primary-foreground"
+                fontFamily="monospace"
+                fontWeight="900"
+                fontSize="13"
+              >
+                {"{ }"}
+              </text>
+            </svg>
           </motion.div>
           <div className="hidden sm:flex flex-col leading-none">
             <span className="text-sm font-display font-bold text-foreground tracking-tight">

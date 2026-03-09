@@ -12,14 +12,13 @@ const palettes: Record<string, string[]> = {
   projects: ["80,200,180", "120,130,255"],
 };
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  alpha: number;
+interface WaveLayer {
+  amplitude: number;
+  frequency: number;
+  speed: number;
+  offsetY: number;
   color: string;
+  alpha: number;
 }
 
 const AnimatedBackground = ({ variant = "home" }: Props) => {
@@ -37,29 +36,36 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
     const colors = palettes[variant] || palettes.home;
     const isHome = variant === "home";
 
+    // Soft orbs for all pages
     const orbs = colors.map((c, i) => ({
       x: w * (0.2 + i * 0.3),
       y: h * (0.25 + i * 0.25),
-      r: Math.max(w, h) * (isHome ? 0.3 : 0.25),
+      r: Math.max(w, h) * 0.25,
       color: c,
       phase: i * 2.5,
     }));
 
-    // Particles only for home page
-    const particles: Particle[] = [];
-    if (isHome) {
-      for (let i = 0; i < 60; i++) {
-        particles.push({
+    // Home-exclusive: flowing wave layers
+    const waves: WaveLayer[] = isHome
+      ? [
+          { amplitude: 40, frequency: 0.008, speed: 0.015, offsetY: h * 0.55, color: colors[0], alpha: 0.04 },
+          { amplitude: 30, frequency: 0.012, speed: -0.01, offsetY: h * 0.6, color: colors[1], alpha: 0.035 },
+          { amplitude: 50, frequency: 0.006, speed: 0.008, offsetY: h * 0.65, color: colors[2] || colors[0], alpha: 0.03 },
+          { amplitude: 25, frequency: 0.015, speed: -0.02, offsetY: h * 0.45, color: colors[0], alpha: 0.025 },
+        ]
+      : [];
+
+    // Home-exclusive: floating dots
+    const dots = isHome
+      ? Array.from({ length: 40 }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 2 + 0.5,
-          alpha: Math.random() * 0.4 + 0.1,
+          baseSize: Math.random() * 2.5 + 1,
+          speed: Math.random() * 0.4 + 0.1,
+          drift: Math.random() * Math.PI * 2,
           color: colors[Math.floor(Math.random() * colors.length)],
-        });
-      }
-    }
+        }))
+      : [];
 
     const handleResize = () => {
       w = canvas.width = window.innerWidth;
@@ -72,15 +78,15 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
       t += 0.003;
       ctx.clearRect(0, 0, w, h);
 
-      // Draw orbs
+      // Orbs (all pages)
       for (const orb of orbs) {
-        const ox = orb.x + Math.sin(t * 0.4 + orb.phase) * w * 0.12;
-        const oy = orb.y + Math.cos(t * 0.3 + orb.phase) * h * 0.1;
-        const pulse = orb.r + Math.sin(t * 0.5 + orb.phase) * orb.r * 0.15;
+        const ox = orb.x + Math.sin(t * 0.4 + orb.phase) * w * 0.1;
+        const oy = orb.y + Math.cos(t * 0.3 + orb.phase) * h * 0.08;
+        const pulse = orb.r + Math.sin(t * 0.5 + orb.phase) * orb.r * 0.1;
 
         const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, pulse);
-        grad.addColorStop(0, `rgba(${orb.color}, ${isHome ? 0.08 : 0.06})`);
-        grad.addColorStop(0.5, `rgba(${orb.color}, ${isHome ? 0.035 : 0.025})`);
+        grad.addColorStop(0, `rgba(${orb.color}, 0.06)`);
+        grad.addColorStop(0.5, `rgba(${orb.color}, 0.025)`);
         grad.addColorStop(1, `rgba(${orb.color}, 0)`);
 
         ctx.beginPath();
@@ -89,49 +95,58 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
         ctx.fill();
       }
 
-      // Home-only: floating particles with connections
+      // Home: flowing aurora waves
       if (isHome) {
-        // Update & draw particles
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-
-          // Wrap around
-          if (p.x < 0) p.x = w;
-          if (p.x > w) p.x = 0;
-          if (p.y < 0) p.y = h;
-          if (p.y > h) p.y = 0;
-
-          // Gentle drift
-          p.vx += (Math.random() - 0.5) * 0.01;
-          p.vy += (Math.random() - 0.5) * 0.01;
-          p.vx *= 0.99;
-          p.vy *= 0.99;
-
-          const flicker = 0.5 + Math.sin(t * 2 + p.x * 0.01) * 0.5;
-
+        for (const wave of waves) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.color}, ${p.alpha * flicker})`;
+          ctx.moveTo(0, h);
+
+          for (let x = 0; x <= w; x += 3) {
+            const y =
+              wave.offsetY +
+              Math.sin(x * wave.frequency + t * wave.speed * 60) * wave.amplitude +
+              Math.sin(x * wave.frequency * 0.5 + t * wave.speed * 30) * wave.amplitude * 0.5;
+            ctx.lineTo(x, y);
+          }
+
+          ctx.lineTo(w, h);
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, wave.offsetY - wave.amplitude, 0, h);
+          grad.addColorStop(0, `rgba(${wave.color}, ${wave.alpha})`);
+          grad.addColorStop(0.5, `rgba(${wave.color}, ${wave.alpha * 0.4})`);
+          grad.addColorStop(1, `rgba(${wave.color}, 0)`);
+          ctx.fillStyle = grad;
           ctx.fill();
         }
 
-        // Draw connections between nearby particles
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 120) {
-              const alpha = (1 - dist / 120) * 0.08;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(${colors[0]}, ${alpha})`;
-              ctx.lineWidth = 0.5;
-              ctx.stroke();
-            }
+        // Floating luminous dots
+        for (const dot of dots) {
+          dot.y -= dot.speed;
+          dot.x += Math.sin(t * 2 + dot.drift) * 0.3;
+
+          if (dot.y < -10) {
+            dot.y = h + 10;
+            dot.x = Math.random() * w;
           }
+
+          const glow = dot.baseSize + Math.sin(t * 3 + dot.drift) * 0.8;
+          const alpha = 0.15 + Math.sin(t * 2 + dot.drift) * 0.1;
+
+          // Outer glow
+          const grad = ctx.createRadialGradient(dot.x, dot.y, 0, dot.x, dot.y, glow * 4);
+          grad.addColorStop(0, `rgba(${dot.color}, ${alpha * 0.5})`);
+          grad.addColorStop(1, `rgba(${dot.color}, 0)`);
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, glow * 4, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Core dot
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, glow, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${dot.color}, ${alpha})`;
+          ctx.fill();
         }
       }
 
