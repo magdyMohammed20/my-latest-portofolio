@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { experienceData } from "@/data/portfolio-data";
 import PageTransition from "@/components/layout/PageTransition";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
-import { Briefcase, Calendar, ChevronRight } from "lucide-react";
+import { Briefcase, Calendar } from "lucide-react";
 
 const ExperiencePage = () => {
   return (
@@ -35,64 +35,59 @@ const ExperiencePage = () => {
             </motion.h1>
           </div>
 
-          {/* Accordion-style stacked cards */}
-          <div className="space-y-3">
+          {/* Cards with company logos */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {experienceData.map((exp, i) => (
               <motion.div
                 key={exp.company + exp.role}
-                initial={{ opacity: 0, x: -60 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
                   delay: 0.2 + i * 0.1,
                   duration: 0.6,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={{ x: 8, transition: { duration: 0.25 } }}
-                className="group relative"
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.25, ease: "easeOut" },
+                }}
+                className="group relative overflow-hidden rounded-2xl border border-border/20 bg-card/40 backdrop-blur-md hover:border-primary/30 transition-all duration-300"
               >
-                {/* Left accent bar */}
-                <div className="absolute left-0 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-primary via-accent to-primary/30 opacity-30 group-hover:opacity-100 transition-opacity duration-300" />
+                {/* Top gradient strip */}
+                <div className="h-1 w-full bg-gradient-to-r from-primary via-accent to-primary opacity-40 group-hover:opacity-100 transition-opacity duration-300" />
 
-                <div className="ml-4 sm:ml-6 flex items-stretch gap-4 sm:gap-6 p-4 sm:p-6 rounded-xl border border-border/15 bg-card/30 backdrop-blur-sm hover:bg-card/60 hover:border-primary/20 transition-all duration-300">
-                  {/* Period column */}
-                  <div className="hidden sm:flex flex-col items-center justify-center min-w-[100px] border-r border-border/20 pr-4 sm:pr-6">
-                    <Calendar className="w-4 h-4 text-primary/60 mb-2" />
-                    <span className="text-[11px] font-mono font-medium text-muted-foreground text-center leading-snug">
-                      {exp.period}
-                    </span>
+                <div className="p-5 sm:p-6">
+                  {/* Logo + Period row */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-background/80 border border-border/30 p-2 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={exp.logo}
+                        alt={exp.company}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15">
+                      <Calendar className="w-3 h-3 text-primary" />
+                      <span className="text-[10px] sm:text-xs font-medium text-primary">
+                        {exp.period}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 min-w-0">
-                    <div className="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/15 mb-2">
-                      <Calendar className="w-3 h-3 text-primary" />
-                      <span className="text-[10px] font-medium text-primary">{exp.period}</span>
-                    </div>
-
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-base sm:text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors duration-200">
-                          {exp.role}
-                        </h3>
-                        <p className="text-accent font-semibold text-sm mt-0.5">
-                          {exp.company}
-                        </p>
-                      </div>
-
-                      <motion.div
-                        className="shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors"
-                        animate={{ x: [0, 3, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </motion.div>
-                    </div>
-
-                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mt-3">
-                      {exp.description}
-                    </p>
-                  </div>
+                  <h3 className="text-base sm:text-lg font-display font-bold text-foreground group-hover:text-primary transition-colors duration-200 mb-1">
+                    {exp.role}
+                  </h3>
+                  <p className="text-accent font-semibold text-sm mb-3">
+                    {exp.company}
+                  </p>
+                  <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
+                    {exp.description}
+                  </p>
                 </div>
+
+                {/* Hover corner glow */}
+                <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-primary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </motion.div>
             ))}
           </div>
