@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Download, MapPin, Mail } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { personalInfo, socialIcons } from "@/data/portfolio-data";
 import { Button } from "@/components/ui/button";
 import PageTransition from "@/components/layout/PageTransition";
 import AnimatedBackground from "@/components/layout/AnimatedBackground";
+import heroIllustration from "@/assets/hero-illustration.png";
 
 const roles = ["Front End Developer", "React Specialist", "UI Engineer", "Vue.js Developer"];
-
-const techStack = ["React", "Vue.js", "Next.js", "TypeScript", "Tailwind"];
 
 const HomePage = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -147,80 +146,24 @@ const HomePage = () => {
               </motion.div>
             </div>
 
-            {/* Right column: Bento grid */}
+            {/* Right column: Hero illustration */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:grid grid-cols-2 grid-rows-3 gap-3 h-[420px]"
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:flex items-center justify-center"
             >
-              {/* Stats card */}
               <motion.div
-                whileHover={{ y: -4 }}
-                className="col-span-1 row-span-1 rounded-2xl border border-border/20 bg-card/50 backdrop-blur-md p-5 flex flex-col justify-center"
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="relative"
               >
-                <p className="text-4xl font-display font-black text-gradient leading-none">5+</p>
-                <p className="text-xs text-muted-foreground mt-2 uppercase tracking-widest">Years Exp</p>
-              </motion.div>
-
-              {/* Tech stack card */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="col-span-1 row-span-2 rounded-2xl border border-border/20 bg-card/50 backdrop-blur-md p-5 flex flex-col justify-center"
-              >
-                <p className="text-xs text-muted-foreground uppercase tracking-widest mb-4">Tech Stack</p>
-                <div className="flex flex-wrap gap-2">
-                  {techStack.map((tech, i) => (
-                    <motion.span
-                      key={tech}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.8 + i * 0.08 }}
-                      className="px-3 py-1.5 rounded-lg bg-primary/8 border border-primary/15 text-xs font-medium text-primary"
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Projects card */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="col-span-1 row-span-1 rounded-2xl border border-border/20 bg-card/50 backdrop-blur-md p-5 flex flex-col justify-center"
-              >
-                <p className="text-4xl font-display font-black text-gradient leading-none">50+</p>
-                <p className="text-xs text-muted-foreground mt-2 uppercase tracking-widest">Projects</p>
-              </motion.div>
-
-              {/* Location card */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="col-span-1 row-span-1 rounded-2xl border border-accent/20 bg-accent/5 backdrop-blur-md p-5 flex items-center gap-3"
-              >
-                <div className="w-9 h-9 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <MapPin size={16} className="text-accent" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Based in</p>
-                  <p className="text-sm font-semibold text-foreground">Egypt</p>
-                </div>
-              </motion.div>
-
-              {/* Contact card */}
-              <motion.div
-                whileHover={{ y: -4 }}
-                className="col-span-1 row-span-1 rounded-2xl border border-primary/20 bg-primary/5 backdrop-blur-md p-5 flex items-center gap-3"
-              >
-                <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Mail size={16} className="text-primary" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Email</p>
-                  <p className="text-sm font-semibold text-foreground truncate">
-                    {personalInfo.email}
-                  </p>
-                </div>
+                <div className="absolute inset-0 rounded-3xl bg-primary/20 blur-3xl -z-10 scale-90" />
+                <img
+                  src={heroIllustration}
+                  alt="Developer illustration"
+                  className="w-full max-w-md rounded-3xl"
+                />
               </motion.div>
             </motion.div>
           </div>
