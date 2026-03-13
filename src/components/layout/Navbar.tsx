@@ -31,8 +31,8 @@ const Navbar = () => {
           <motion.img
             src={navLogo}
             alt="Magdy Mohammed Logo"
-            className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
-            whileHover={{ scale: 1.1, rotate: -8 }}
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-[0_0_12px_hsl(var(--primary)/0.4)]"
+            whileHover={{ scale: 1.15, rotate: -10, filter: "drop-shadow(0 0 20px hsl(var(--primary) / 0.6))" }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           />
         </Link>
