@@ -5,22 +5,31 @@ interface Props {
 }
 
 const palettes: Record<string, string[]> = {
-  home: ["120,130,255", "80,200,180", "200,100,255"],
-  about: ["80,200,180", "120,130,255"],
-  skills: ["120,130,255", "180,120,220"],
-  experience: ["180,120,220", "120,130,255"],
-  projects: ["80,200,180", "120,130,255"],
+  home: ["139,92,246", "236,72,153", "245,158,11", "59,130,246"],
+  about: ["80,200,180", "139,92,246"],
+  skills: ["139,92,246", "236,72,153"],
+  experience: ["236,72,153", "245,158,11"],
+  projects: ["59,130,246", "139,92,246"],
 };
 
-interface Particle {
+interface Meteor {
   x: number;
   y: number;
-  vx: number;
-  vy: number;
-  size: number;
+  len: number;
+  speed: number;
+  angle: number;
   color: string;
   alpha: number;
-  pulse: number;
+  life: number;
+  maxLife: number;
+}
+
+interface FloatingOrb {
+  x: number;
+  y: number;
+  r: number;
+  color: string;
+  phase: number;
   speed: number;
 }
 
@@ -39,32 +48,46 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
     const colors = palettes[variant] || palettes.home;
     const isHome = variant === "home";
 
-    // Orbs for all pages
-    const orbs = colors.map((c, i) => ({
-      x: w * (0.2 + i * 0.3),
-      y: h * (0.25 + i * 0.25),
-      r: Math.max(w, h) * 0.25,
-      color: c,
-      phase: i * 2.5,
-    }));
-
-    // Particles for home page - constellation effect
-    const particleCount = isHome ? Math.min(80, Math.floor((w * h) / 15000)) : 0;
-    const particles: Particle[] = [];
-    const connectionDist = 180;
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
+    // Floating aurora orbs for all pages
+    const orbCount = isHome ? 5 : 3;
+    const orbs: FloatingOrb[] = [];
+    for (let i = 0; i < orbCount; i++) {
+      orbs.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        size: Math.random() * 2.5 + 1,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: Math.random() * 0.5 + 0.2,
-        pulse: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.5 + 0.3,
+        r: Math.max(w, h) * (0.15 + Math.random() * 0.2),
+        color: colors[i % colors.length],
+        phase: i * 1.8,
+        speed: 0.2 + Math.random() * 0.3,
       });
+    }
+
+    // Meteors for home page
+    const meteors: Meteor[] = [];
+    const spawnMeteor = () => {
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      meteors.push({
+        x: Math.random() * w * 1.5 - w * 0.25,
+        y: -20,
+        len: 80 + Math.random() * 120,
+        speed: 4 + Math.random() * 6,
+        angle: Math.PI * 0.2 + Math.random() * 0.15,
+        color: c,
+        alpha: 0.6 + Math.random() * 0.4,
+        life: 0,
+        maxLife: 60 + Math.random() * 40,
+      });
+    };
+
+    // Grid dots for home
+    const gridSpacing = 60;
+    const gridDots: { x: number; y: number }[] = [];
+    if (isHome) {
+      for (let gx = 0; gx < w + gridSpacing; gx += gridSpacing) {
+        for (let gy = 0; gy < h + gridSpacing; gy += gridSpacing) {
+          gridDots.push({ x: gx, y: gy });
+        }
+      }
     }
 
     const handleResize = () => {
@@ -74,18 +97,21 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
     window.addEventListener("resize", handleResize);
 
     let t = 0;
+    let meteorTimer = 0;
+
     const draw = () => {
-      t += 0.005;
+      t += 0.004;
       ctx.clearRect(0, 0, w, h);
 
-      // Orbs
+      // Aurora orbs with smooth movement
       for (const orb of orbs) {
-        const ox = orb.x + Math.sin(t * 0.4 + orb.phase) * w * 0.1;
-        const oy = orb.y + Math.cos(t * 0.3 + orb.phase) * h * 0.08;
-        const pulse = orb.r + Math.sin(t * 0.5 + orb.phase) * orb.r * 0.1;
+        const ox = orb.x + Math.sin(t * orb.speed + orb.phase) * w * 0.15;
+        const oy = orb.y + Math.cos(t * orb.speed * 0.7 + orb.phase) * h * 0.12;
+        const pulse = orb.r + Math.sin(t * 0.3 + orb.phase) * orb.r * 0.15;
+
         const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, pulse);
-        grad.addColorStop(0, `rgba(${orb.color}, 0.06)`);
-        grad.addColorStop(0.5, `rgba(${orb.color}, 0.025)`);
+        grad.addColorStop(0, `rgba(${orb.color}, 0.08)`);
+        grad.addColorStop(0.4, `rgba(${orb.color}, 0.03)`);
         grad.addColorStop(1, `rgba(${orb.color}, 0)`);
         ctx.beginPath();
         ctx.arc(ox, oy, pulse, 0, Math.PI * 2);
@@ -93,77 +119,83 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
         ctx.fill();
       }
 
-      // Home: constellation particles
       if (isHome) {
-        // Update particles
-        for (const p of particles) {
-          p.x += p.vx * p.speed;
-          p.y += p.vy * p.speed;
-          p.pulse += 0.02;
+        // Animated dot grid with wave effect
+        for (const dot of gridDots) {
+          const distX = dot.x / w - 0.5;
+          const distY = dot.y / h - 0.5;
+          const wave = Math.sin(t * 2 + dot.x * 0.01 + dot.y * 0.008) * 0.5 + 0.5;
+          const alpha = 0.03 + wave * 0.08;
+          const size = 1 + wave * 1.2;
 
-          // Wrap around edges
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
-          if (p.y < -10) p.y = h + 10;
-          if (p.y > h + 10) p.y = -10;
+          const colorIdx = Math.floor((distX + distY + 1) * colors.length * 0.5) % colors.length;
+          const c = colors[Math.abs(colorIdx)];
+
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${c}, ${alpha})`;
+          ctx.fill();
         }
 
-        // Draw connections
-        ctx.lineWidth = 0.5;
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
+        // Spawn meteors
+        meteorTimer++;
+        if (meteorTimer > 30 + Math.random() * 50) {
+          spawnMeteor();
+          meteorTimer = 0;
+        }
 
-            if (dist < connectionDist) {
-              const opacity = (1 - dist / connectionDist) * 0.15;
-              const midColor = particles[i].color;
-              ctx.beginPath();
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = `rgba(${midColor}, ${opacity})`;
-              ctx.stroke();
-            }
+        // Update & draw meteors
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.life++;
+          m.x += Math.cos(m.angle) * m.speed;
+          m.y += Math.sin(m.angle) * m.speed;
+
+          const fadeIn = Math.min(m.life / 10, 1);
+          const fadeOut = Math.max(1 - m.life / m.maxLife, 0);
+          const opacity = m.alpha * fadeIn * fadeOut;
+
+          if (opacity <= 0) {
+            meteors.splice(i, 1);
+            continue;
           }
-        }
 
-        // Draw particles with glow
-        for (const p of particles) {
-          const glowAlpha = p.alpha * (0.7 + Math.sin(p.pulse) * 0.3);
-          const glowSize = p.size * (1.5 + Math.sin(p.pulse * 0.7) * 0.5);
+          const tailX = m.x - Math.cos(m.angle) * m.len;
+          const tailY = m.y - Math.sin(m.angle) * m.len;
 
-          // Outer glow
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowSize * 4);
-          grad.addColorStop(0, `rgba(${p.color}, ${glowAlpha * 0.3})`);
-          grad.addColorStop(1, `rgba(${p.color}, 0)`);
+          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(${m.color}, ${opacity})`);
+          grad.addColorStop(0.3, `rgba(${m.color}, ${opacity * 0.4})`);
+          grad.addColorStop(1, `rgba(${m.color}, 0)`);
+
           ctx.beginPath();
-          ctx.arc(p.x, p.y, glowSize * 4, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          // Core dot
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, glowSize, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.color}, ${glowAlpha})`;
-          ctx.fill();
-        }
-
-        // Shooting stars (occasional)
-        if (Math.random() < 0.003) {
-          const sx = Math.random() * w;
-          const sy = Math.random() * h * 0.5;
-          const angle = Math.PI * 0.15 + Math.random() * 0.3;
-          const len = 60 + Math.random() * 80;
-          const c = colors[Math.floor(Math.random() * colors.length)];
-
-          const grad = ctx.createLinearGradient(sx, sy, sx + Math.cos(angle) * len, sy + Math.sin(angle) * len);
-          grad.addColorStop(0, `rgba(${c}, 0.5)`);
-          grad.addColorStop(1, `rgba(${c}, 0)`);
-          ctx.beginPath();
-          ctx.moveTo(sx, sy);
-          ctx.lineTo(sx + Math.cos(angle) * len, sy + Math.sin(angle) * len);
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
           ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          // Glow head
+          const headGrad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 6);
+          headGrad.addColorStop(0, `rgba(${m.color}, ${opacity * 0.8})`);
+          headGrad.addColorStop(1, `rgba(${m.color}, 0)`);
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 6, 0, Math.PI * 2);
+          ctx.fillStyle = headGrad;
+          ctx.fill();
+        }
+
+        // Floating light rings
+        for (let i = 0; i < 3; i++) {
+          const rx = w * (0.2 + i * 0.3) + Math.sin(t * 0.5 + i * 2) * 80;
+          const ry = h * (0.3 + i * 0.2) + Math.cos(t * 0.4 + i * 1.5) * 60;
+          const rr = 40 + Math.sin(t + i) * 15;
+          const c = colors[i % colors.length];
+
+          ctx.beginPath();
+          ctx.arc(rx, ry, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${c}, ${0.06 + Math.sin(t * 0.8 + i) * 0.03})`;
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
