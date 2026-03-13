@@ -12,6 +12,18 @@ const palettes: Record<string, string[]> = {
   projects: ["80,200,180", "120,130,255"],
 };
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  color: string;
+  alpha: number;
+  pulse: number;
+  speed: number;
+}
+
 const AnimatedBackground = ({ variant = "home" }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animRef = useRef<number>(0);
@@ -27,6 +39,7 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
     const colors = palettes[variant] || palettes.home;
     const isHome = variant === "home";
 
+    // Orbs for all pages
     const orbs = colors.map((c, i) => ({
       x: w * (0.2 + i * 0.3),
       y: h * (0.25 + i * 0.25),
@@ -35,43 +48,37 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
       phase: i * 2.5,
     }));
 
-    // Home: mesh grid nodes
-    const cols = 14;
-    const rows = 10;
-    const nodes = isHome
-      ? Array.from({ length: cols * rows }, (_, idx) => {
-          const col = idx % cols;
-          const row = Math.floor(idx / cols);
-          return {
-            baseX: (col / (cols - 1)) * w,
-            baseY: (row / (rows - 1)) * h,
-            x: 0,
-            y: 0,
-            phase: col * 0.4 + row * 0.6,
-          };
-        })
-      : [];
+    // Particles for home page - constellation effect
+    const particleCount = isHome ? Math.min(80, Math.floor((w * h) / 15000)) : 0;
+    const particles: Particle[] = [];
+    const connectionDist = 180;
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        size: Math.random() * 2.5 + 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.5 + 0.2,
+        pulse: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.5 + 0.3,
+      });
+    }
 
     const handleResize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      if (isHome) {
-        nodes.forEach((n, idx) => {
-          const col = idx % cols;
-          const row = Math.floor(idx / cols);
-          n.baseX = (col / (cols - 1)) * w;
-          n.baseY = (row / (rows - 1)) * h;
-        });
-      }
     };
     window.addEventListener("resize", handleResize);
 
     let t = 0;
     const draw = () => {
-      t += 0.004;
+      t += 0.005;
       ctx.clearRect(0, 0, w, h);
 
-      // Orbs (all pages)
+      // Orbs
       for (const orb of orbs) {
         const ox = orb.x + Math.sin(t * 0.4 + orb.phase) * w * 0.1;
         const oy = orb.y + Math.cos(t * 0.3 + orb.phase) * h * 0.08;
@@ -86,55 +93,79 @@ const AnimatedBackground = ({ variant = "home" }: Props) => {
         ctx.fill();
       }
 
-      // Home: animated mesh grid
+      // Home: constellation particles
       if (isHome) {
-        // Update positions
-        for (const n of nodes) {
-          n.x = n.baseX + Math.sin(t * 1.2 + n.phase) * 18 + Math.cos(t * 0.8 + n.phase * 0.7) * 10;
-          n.y = n.baseY + Math.cos(t * 1.0 + n.phase) * 14 + Math.sin(t * 0.6 + n.phase * 1.3) * 8;
+        // Update particles
+        for (const p of particles) {
+          p.x += p.vx * p.speed;
+          p.y += p.vy * p.speed;
+          p.pulse += 0.02;
+
+          // Wrap around edges
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h + 10) p.y = -10;
         }
 
-        // Draw grid lines
-        ctx.lineWidth = 0.6;
-        for (let row = 0; row < rows; row++) {
-          for (let col = 0; col < cols; col++) {
-            const idx = row * cols + col;
-            const n = nodes[idx];
-            const progress = (col / cols + row / rows) / 2;
-            const c = progress < 0.5 ? colors[0] : colors[1];
-            const alpha = 0.04 + Math.sin(t + n.phase) * 0.02;
+        // Draw connections
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
 
-            // Horizontal
-            if (col < cols - 1) {
-              const next = nodes[idx + 1];
+            if (dist < connectionDist) {
+              const opacity = (1 - dist / connectionDist) * 0.15;
+              const midColor = particles[i].color;
               ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(next.x, next.y);
-              ctx.strokeStyle = `rgba(${c}, ${alpha})`;
-              ctx.stroke();
-            }
-            // Vertical
-            if (row < rows - 1) {
-              const below = nodes[idx + cols];
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(below.x, below.y);
-              ctx.strokeStyle = `rgba(${c}, ${alpha})`;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(${midColor}, ${opacity})`;
               ctx.stroke();
             }
           }
         }
 
-        // Draw intersection dots
-        for (const n of nodes) {
-          const glow = 1.5 + Math.sin(t * 2 + n.phase) * 0.8;
-          const alpha = 0.12 + Math.sin(t * 1.5 + n.phase) * 0.06;
-          const c = colors[Math.floor((n.phase * 10) % colors.length)];
+        // Draw particles with glow
+        for (const p of particles) {
+          const glowAlpha = p.alpha * (0.7 + Math.sin(p.pulse) * 0.3);
+          const glowSize = p.size * (1.5 + Math.sin(p.pulse * 0.7) * 0.5);
 
+          // Outer glow
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowSize * 4);
+          grad.addColorStop(0, `rgba(${p.color}, ${glowAlpha * 0.3})`);
+          grad.addColorStop(1, `rgba(${p.color}, 0)`);
           ctx.beginPath();
-          ctx.arc(n.x, n.y, glow, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${c}, ${alpha})`;
+          ctx.arc(p.x, p.y, glowSize * 4, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
           ctx.fill();
+
+          // Core dot
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, glowSize, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${glowAlpha})`;
+          ctx.fill();
+        }
+
+        // Shooting stars (occasional)
+        if (Math.random() < 0.003) {
+          const sx = Math.random() * w;
+          const sy = Math.random() * h * 0.5;
+          const angle = Math.PI * 0.15 + Math.random() * 0.3;
+          const len = 60 + Math.random() * 80;
+          const c = colors[Math.floor(Math.random() * colors.length)];
+
+          const grad = ctx.createLinearGradient(sx, sy, sx + Math.cos(angle) * len, sy + Math.sin(angle) * len);
+          grad.addColorStop(0, `rgba(${c}, 0.5)`);
+          grad.addColorStop(1, `rgba(${c}, 0)`);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx + Math.cos(angle) * len, sy + Math.sin(angle) * len);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
         }
       }
 
