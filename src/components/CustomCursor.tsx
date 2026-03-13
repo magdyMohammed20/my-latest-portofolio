@@ -4,10 +4,10 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 const CustomCursor = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
-  const dotX = useSpring(cursorX, { stiffness: 500, damping: 28 });
-  const dotY = useSpring(cursorY, { stiffness: 500, damping: 28 });
-  const ringX = useSpring(cursorX, { stiffness: 180, damping: 22 });
-  const ringY = useSpring(cursorY, { stiffness: 180, damping: 22 });
+  const dotX = useSpring(cursorX, { stiffness: 600, damping: 30 });
+  const dotY = useSpring(cursorY, { stiffness: 600, damping: 30 });
+  const trailX = useSpring(cursorX, { stiffness: 120, damping: 18 });
+  const trailY = useSpring(cursorY, { stiffness: 120, damping: 18 });
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -33,7 +33,6 @@ const CustomCursor = () => {
 
     const down = () => setIsClicking(true);
     const up = () => setIsClicking(false);
-
     const addHover = () => setIsHovering(true);
     const removeHover = () => setIsHovering(false);
 
@@ -65,9 +64,9 @@ const CustomCursor = () => {
 
   return (
     <>
-      {/* Inner dot */}
+      {/* Morphing dot cursor */}
       <motion.div
-        className="fixed top-0 left-0 z-[9999] pointer-events-none mix-blend-difference"
+        className="fixed top-0 left-0 z-[9999] pointer-events-none"
         style={{
           x: dotX,
           y: dotY,
@@ -77,36 +76,43 @@ const CustomCursor = () => {
       >
         <motion.div
           animate={{
-            scale: isClicking ? 0.5 : isHovering ? 1.8 : 1,
-            opacity: isHovering ? 1 : 0.9,
+            width: isClicking ? 8 : isHovering ? 40 : 12,
+            height: isClicking ? 8 : isHovering ? 40 : 12,
+            borderRadius: isHovering ? "12px" : "50%",
+            rotate: isHovering ? 45 : 0,
           }}
-          transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          className="w-2.5 h-2.5 rounded-full bg-white"
+          transition={{ type: "spring", stiffness: 500, damping: 22 }}
+          className="bg-primary mix-blend-difference"
+          style={{
+            boxShadow: isHovering
+              ? "0 0 20px hsl(210 100% 56% / 0.4), 0 0 60px hsl(174 72% 46% / 0.2)"
+              : "0 0 8px hsl(210 100% 56% / 0.3)",
+          }}
         />
       </motion.div>
 
-      {/* Outer ring */}
+      {/* Trailing gradient ring */}
       <motion.div
         className="fixed top-0 left-0 z-[9998] pointer-events-none"
         style={{
-          x: ringX,
-          y: ringY,
+          x: trailX,
+          y: trailY,
           translateX: "-50%",
           translateY: "-50%",
         }}
       >
         <motion.div
           animate={{
-            scale: isClicking ? 0.7 : isHovering ? 1.6 : 1,
-            opacity: isHovering ? 0.6 : 0.3,
-            borderWidth: isHovering ? "2px" : "1.5px",
+            width: isClicking ? 24 : isHovering ? 56 : 36,
+            height: isClicking ? 24 : isHovering ? 56 : 36,
+            opacity: isHovering ? 0.8 : 0.4,
+            rotate: isHovering ? -45 : 0,
+            borderRadius: isHovering ? "16px" : "50%",
           }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="w-9 h-9 rounded-full border-primary/60 border"
           style={{
-            background: isHovering
-              ? "radial-gradient(circle, hsl(234 89% 74% / 0.08), transparent)"
-              : "transparent",
+            border: "1.5px solid transparent",
+            background: `linear-gradient(hsl(220 16% 7% / 0), hsl(220 16% 7% / 0)) padding-box, linear-gradient(135deg, hsl(210 100% 56% / 0.6), hsl(174 72% 46% / 0.6), hsl(260 60% 65% / 0.4)) border-box`,
           }}
         />
       </motion.div>

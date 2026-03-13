@@ -13,15 +13,15 @@ const containerVariants = {
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 20, scale: 0.9 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const },
+    scale: 1,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
-// Theme-aware icons: provide both light and dark URLs where needed
 const skillIcons: Record<string, { light: string; dark: string }> = {
   HTML: { light: "https://cdn.simpleicons.org/html5/E34F26", dark: "https://cdn.simpleicons.org/html5/E34F26" },
   CSS: { light: "https://cdn.simpleicons.org/css/1572B6", dark: "https://cdn.simpleicons.org/css/1572B6" },
@@ -68,25 +68,35 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
     <motion.div
       variants={cardVariants}
       whileHover={{
-        y: -6,
-        transition: { duration: 0.25, ease: "easeOut" },
+        y: -8,
+        scale: 1.05,
+        transition: { duration: 0.3, ease: "easeOut" },
       }}
-      whileTap={{ scale: 0.97 }}
-      className="relative group overflow-hidden rounded-2xl border border-border/20 bg-card/40 backdrop-blur-md hover:border-primary/30 p-3 sm:p-4 flex flex-col items-center gap-2.5 text-center transition-all duration-300"
+      whileTap={{ scale: 0.95 }}
+      className="relative group overflow-hidden rounded-xl border border-border/10 bg-card/30 backdrop-blur-xl p-3 sm:p-4 flex flex-col items-center gap-2.5 text-center transition-all duration-300"
     >
-      {/* Top gradient strip */}
-      <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${
-        variant === "primary"
-          ? "from-primary via-accent to-primary"
-          : "from-accent via-primary to-accent"
+      {/* Animated border gradient on hover */}
+      <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{
+          background: `linear-gradient(135deg, hsl(var(--primary) / 0.15), transparent 40%, transparent 60%, hsl(var(--accent) / 0.15))`,
+        }}
+      />
+
+      {/* Floating orb behind icon */}
+      <div className={`absolute top-1 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-all duration-500 ${
+        variant === "primary" ? "bg-primary/20" : "bg-accent/20"
       }`} />
 
-      <div className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg bg-background/80 border border-border/30 p-1.5">
+      <div className="relative z-10 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-background/60 border border-border/20 p-2 group-hover:border-primary/30 group-hover:shadow-lg transition-all duration-300"
+        style={{
+          boxShadow: "0 4px 20px hsl(var(--primary) / 0.0)",
+        }}
+      >
         {iconUrl ? (
           <img
             src={iconUrl}
             alt={name}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
             loading="lazy"
             onError={(e) => {
               const target = e.currentTarget;
@@ -94,7 +104,7 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
               const parent = target.parentElement;
               if (parent) {
                 const fallback = document.createElement("div");
-                fallback.className = `w-full h-full rounded-md flex items-center justify-center text-sm font-bold ${
+                fallback.className = `w-full h-full rounded-lg flex items-center justify-center text-sm font-bold ${
                   variant === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"
                 }`;
                 fallback.textContent = name.charAt(0);
@@ -104,7 +114,7 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
           />
         ) : (
           <div
-            className={`w-full h-full rounded-md flex items-center justify-center text-sm font-bold ${
+            className={`w-full h-full rounded-lg flex items-center justify-center text-sm font-bold ${
               variant === "primary" ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"
             }`}
           >
@@ -113,18 +123,12 @@ const SkillCard = ({ name, variant }: { name: string; variant: "primary" | "acce
         )}
       </div>
 
-      <span
-        className={`relative z-10 text-[10px] sm:text-xs font-semibold leading-tight ${
-          variant === "primary" ? "text-primary" : "text-accent"
-        }`}
-      >
+      <span className="relative z-10 text-[10px] sm:text-xs font-semibold leading-tight text-muted-foreground group-hover:text-foreground transition-colors duration-300">
         {name}
       </span>
 
-      {/* Hover corner glow */}
-      <div className={`absolute -bottom-6 -right-6 w-20 h-20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
-        variant === "primary" ? "bg-primary/10" : "bg-accent/10"
-      }`} />
+      {/* Bottom shimmer line */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
     </motion.div>
   );
 };
@@ -159,7 +163,6 @@ const SkillsPage = () => {
             </motion.h1>
           </div>
 
-          {/* Content */}
           <div className="space-y-8 sm:space-y-10">
             {/* Languages & Frameworks */}
             <div>
