@@ -44,7 +44,7 @@ const HomePage = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: "easeOut" } },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: "easeOut" as const } },
   };
 
   return (
