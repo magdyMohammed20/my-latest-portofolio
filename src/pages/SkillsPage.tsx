@@ -136,16 +136,22 @@ const SkillCard = ({ name }: { name: string }) => {
             e.currentTarget.style.borderColor = `${gradient[0]}30`;
           }}
         >
-          <span
-            className="text-xl sm:text-2xl font-display font-black"
-            style={{
-              background: `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+          <img
+            src={skillLogos[name]}
+            alt={name}
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-sm"
+            loading="lazy"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = "none";
+              const fallback = document.createElement("span");
+              fallback.textContent = name.charAt(0);
+              fallback.className = "text-xl sm:text-2xl font-display font-black";
+              fallback.style.background = `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})`;
+              fallback.style.webkitBackgroundClip = "text";
+              fallback.style.webkitTextFillColor = "transparent";
+              (e.target as HTMLImageElement).parentElement?.appendChild(fallback);
             }}
-          >
-            {name.charAt(0)}
-          </span>
+          />
         </div>
 
         {/* Floating dot indicator */}
