@@ -27,14 +27,31 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center group">
-          <motion.img
-            src={navLogo}
-            alt="Magdy Mohammed Logo"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-[0_0_12px_hsl(var(--primary)/0.4)]"
-            whileHover={{ scale: 1.15, rotate: -10, filter: "drop-shadow(0 0 20px hsl(var(--primary) / 0.6))" }}
+        <Link to="/" className="flex items-center gap-2 group">
+          <motion.div
+            className="relative"
+            whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          />
+          >
+            <motion.img
+              src={navLogo}
+              alt="Magdy Mohammed Logo"
+              className="w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-[0_0_10px_hsl(var(--primary)/0.3)]"
+            />
+            <motion.div
+              className="absolute inset-0 rounded-full bg-primary/10 blur-xl -z-10"
+              animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </motion.div>
+          <motion.span
+            className="hidden sm:block text-sm font-display font-bold text-gradient"
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            Magdy
+          </motion.span>
         </Link>
 
         {/* Desktop */}
