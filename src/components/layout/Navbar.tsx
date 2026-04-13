@@ -27,7 +27,7 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center group">
           <motion.div
             className="relative"
             whileHover={{ scale: 1.1 }}
@@ -44,14 +44,6 @@ const Navbar = () => {
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />
           </motion.div>
-          <motion.span
-            className="hidden sm:block text-sm font-display font-bold text-gradient"
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5 }}
-          >
-            Magdy
-          </motion.span>
         </Link>
 
         {/* Desktop */}
@@ -67,20 +59,20 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-primary-foreground"
+                      ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
+                  <span className="relative z-10">{link.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-lg bg-primary"
+                      layoutId="nav-underline"
+                      className="absolute bottom-0 left-2 right-2 h-[2px] rounded-full bg-gradient-to-r from-primary via-accent to-primary"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
-                  <span className="relative z-10">{link.label}</span>
                 </Link>
               </motion.li>
             );
