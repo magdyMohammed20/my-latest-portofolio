@@ -21,7 +21,7 @@ const cardVariants = {
   },
 };
 
-// Themed gradient colors for each skill (using CSS-friendly values)
+// Themed gradient colors and devicon logos for each skill
 const skillGradients: Record<string, [string, string]> = {
   HTML: ["#E34F26", "#FF6B35"],
   CSS: ["#1572B6", "#33A0FF"],
@@ -57,6 +57,43 @@ const skillGradients: Record<string, [string, string]> = {
   Prettier: ["#F7B93E", "#FFD54F"],
   ESLint: ["#4B32C3", "#7C4DFF"],
   Jira: ["#0052CC", "#2684FF"],
+};
+
+const skillLogos: Record<string, string> = {
+  HTML: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  CSS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  JavaScript: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  PugJS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pug/pug-original.svg",
+  SASS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
+  Bootstrap: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+  React: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  "Vue.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+  "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+  Gatsby: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gatsby/gatsby-original.svg",
+  "Tailwind CSS": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+  "Material UI": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
+  Vuetify: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg",
+  Redux: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+  "Formik & Yup": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  VeeValidate: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+  "Vue Router": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+  "Styled Components": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  "React Table": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  "React Filestack": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  Axios: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/axios/axios-plain.svg",
+  "React i18next": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  "React Joyride": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  "Vue Signature Pad": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+  Jest: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
+  "React Testing Library": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  GulpJS: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gulp/gulp-plain.svg",
+  NPM: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
+  Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+  GitHub: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+  Bitbucket: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original.svg",
+  Prettier: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prettier/prettier-plain.svg",
+  ESLint: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg",
+  Jira: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg",
 };
 
 const SkillCard = ({ name }: { name: string }) => {
@@ -99,16 +136,22 @@ const SkillCard = ({ name }: { name: string }) => {
             e.currentTarget.style.borderColor = `${gradient[0]}30`;
           }}
         >
-          <span
-            className="text-xl sm:text-2xl font-display font-black"
-            style={{
-              background: `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+          <img
+            src={skillLogos[name]}
+            alt={name}
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-sm"
+            loading="lazy"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = "none";
+              const fallback = document.createElement("span");
+              fallback.textContent = name.charAt(0);
+              fallback.className = "text-xl sm:text-2xl font-display font-black";
+              fallback.style.background = `linear-gradient(135deg, ${gradient[0]}, ${gradient[1]})`;
+              fallback.style.webkitBackgroundClip = "text";
+              fallback.style.webkitTextFillColor = "transparent";
+              (e.target as HTMLImageElement).parentElement?.appendChild(fallback);
             }}
-          >
-            {name.charAt(0)}
-          </span>
+          />
         </div>
 
         {/* Floating dot indicator */}
