@@ -27,23 +27,43 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center group">
+        <Link to="/" className="flex items-center gap-2.5 group">
           <motion.div
             className="relative"
-            whileHover={{ scale: 1.1 }}
+            whileHover={{ scale: 1.08, rotate: -3 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >
-            <motion.img
-              src={navLogo}
-              alt="Magdy Mohammed Logo"
-              className="w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-[0_0_10px_hsl(var(--primary)/0.3)]"
-            />
+            {/* Animated gradient ring */}
             <motion.div
-              className="absolute inset-0 rounded-full bg-primary/10 blur-xl -z-10"
-              animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -inset-1 rounded-2xl opacity-70 blur-md"
+              style={{
+                background: "conic-gradient(from 0deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)))",
+              }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
             />
+            {/* Logo container with glass effect */}
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-background/80 backdrop-blur-xl border border-border/40 flex items-center justify-center overflow-hidden">
+              <motion.img
+                src={navLogo}
+                alt="Magdy Mohammed Logo"
+                className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+                animate={{ y: [0, -1.5, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              />
+              {/* Inner shine */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-foreground/5 to-transparent pointer-events-none" />
+            </div>
           </motion.div>
+          {/* Wordmark */}
+          <div className="hidden sm:flex flex-col leading-none">
+            <span className="text-[13px] font-display font-bold tracking-tight text-gradient">
+              Magdy.dev
+            </span>
+            <span className="text-[9px] text-muted-foreground tracking-[0.2em] uppercase mt-0.5">
+              Frontend Engineer
+            </span>
+          </div>
         </Link>
 
         {/* Desktop */}
