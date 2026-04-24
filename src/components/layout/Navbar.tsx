@@ -3,8 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
-import navLogo from "@/assets/nav-logo.png";
-
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -13,6 +11,55 @@ const navLinks = [
   { label: "Experience", path: "/experience" },
   { label: "Projects", path: "/projects" },
 ];
+
+const Logo = () => (
+  <motion.div
+    whileHover={{ scale: 1.05 }}
+    whileTap={{ scale: 0.95 }}
+    transition={{ type: "spring", stiffness: 400, damping: 18 }}
+    className="relative flex items-center justify-center w-10 h-10"
+  >
+    {/* Subtle glow */}
+    <div className="absolute inset-0 rounded-xl bg-primary/20 blur-lg opacity-70" />
+    {/* SVG monogram */}
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="relative w-10 h-10"
+      aria-label="Magdy Mohammed"
+    >
+      <defs>
+        <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="hsl(var(--primary))" />
+          <stop offset="100%" stopColor="hsl(var(--accent))" />
+        </linearGradient>
+      </defs>
+      {/* Rounded square frame */}
+      <rect
+        x="1.5"
+        y="1.5"
+        width="37"
+        height="37"
+        rx="11"
+        stroke="url(#logo-grad)"
+        strokeWidth="2"
+        fill="hsl(var(--background) / 0.6)"
+      />
+      {/* M strokes */}
+      <path
+        d="M11 28 L11 12 L20 22 L29 12 L29 28"
+        stroke="url(#logo-grad)"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      {/* Accent dot */}
+      <circle cx="32" cy="9" r="1.8" fill="hsl(var(--accent))" />
+    </svg>
+  </motion.div>
+);
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,43 +74,8 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 glass shadow-lg"
     >
       <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <motion.div
-            className="relative"
-            whileHover={{ scale: 1.08, rotate: -3 }}
-            transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          >
-            {/* Animated gradient ring */}
-            <motion.div
-              className="absolute -inset-1 rounded-2xl opacity-70 blur-md"
-              style={{
-                background: "conic-gradient(from 0deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)))",
-              }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            />
-            {/* Logo container with glass effect */}
-            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-background/80 backdrop-blur-xl border border-border/40 flex items-center justify-center overflow-hidden">
-              <motion.img
-                src={navLogo}
-                alt="Magdy Mohammed Logo"
-                className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
-                animate={{ y: [0, -1.5, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-              {/* Inner shine */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-foreground/5 to-transparent pointer-events-none" />
-            </div>
-          </motion.div>
-          {/* Wordmark */}
-          <div className="hidden sm:flex flex-col leading-none">
-            <span className="text-[13px] font-display font-bold tracking-tight text-gradient">
-              Magdy.dev
-            </span>
-            <span className="text-[9px] text-muted-foreground tracking-[0.2em] uppercase mt-0.5">
-              Frontend Engineer
-            </span>
-          </div>
+        <Link to="/" className="flex items-center gap-2 group" aria-label="Home">
+          <Logo />
         </Link>
 
         {/* Desktop */}
