@@ -17,49 +17,43 @@ const Logo = () => (
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
     transition={{ type: "spring", stiffness: 400, damping: 18 }}
-    className="relative flex items-center justify-center w-10 h-10"
+    className="relative flex items-center gap-2.5"
   >
-    {/* Subtle glow */}
-    <div className="absolute inset-0 rounded-xl bg-primary/20 blur-lg opacity-70" />
-    {/* SVG monogram */}
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="relative w-10 h-10"
-      aria-label="Magdy Mohammed"
-    >
-      <defs>
-        <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="hsl(var(--primary))" />
-          <stop offset="100%" stopColor="hsl(var(--accent))" />
-        </linearGradient>
-      </defs>
-      {/* Rounded square frame */}
-      <rect
-        x="1.5"
-        y="1.5"
-        width="37"
-        height="37"
-        rx="11"
-        stroke="url(#logo-grad)"
-        strokeWidth="2"
-        fill="hsl(var(--background) / 0.6)"
-      />
-      {/* M strokes */}
-      <path
-        d="M11 28 L11 12 L20 22 L29 12 L29 28"
-        stroke="url(#logo-grad)"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <div className="relative w-9 h-9">
+      <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-accent blur-md opacity-50" />
+      <svg
+        viewBox="0 0 36 36"
         fill="none"
-      />
-      {/* Accent dot */}
-      <circle cx="32" cy="9" r="1.8" fill="hsl(var(--accent))" />
-    </svg>
+        xmlns="http://www.w3.org/2000/svg"
+        className="relative w-9 h-9"
+        aria-label="Magdy Mohammed"
+      >
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="hsl(var(--primary))" />
+            <stop offset="100%" stopColor="hsl(var(--accent))" />
+          </linearGradient>
+        </defs>
+        {/* Solid filled tile */}
+        <rect x="0" y="0" width="36" height="36" rx="9" fill="url(#logo-grad)" />
+        {/* Negative-space M */}
+        <path
+          d="M9 26 L9 10 L13 10 L18 18 L23 10 L27 10 L27 26 L23.5 26 L23.5 16 L18.5 23 L17.5 23 L12.5 16 L12.5 26 Z"
+          fill="hsl(var(--background))"
+        />
+      </svg>
+    </div>
+    <div className="hidden sm:flex flex-col leading-none">
+      <span className="font-display text-[14px] font-bold tracking-tight text-foreground">
+        magdy<span className="text-primary">.</span>dev
+      </span>
+      <span className="font-mono text-[9px] text-muted-foreground tracking-[0.2em] uppercase mt-0.5">
+        Frontend Engineer
+      </span>
+    </div>
   </motion.div>
 );
+
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
