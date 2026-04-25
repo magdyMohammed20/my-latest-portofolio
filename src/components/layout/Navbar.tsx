@@ -14,41 +14,38 @@ const navLinks = [
 
 const Logo = () => (
   <motion.div
-    whileHover={{ scale: 1.05 }}
-    whileTap={{ scale: 0.95 }}
-    transition={{ type: "spring", stiffness: 400, damping: 18 }}
-    className="relative flex items-center gap-2.5"
+    whileHover="hover"
+    initial="rest"
+    animate="rest"
+    className="relative flex items-center gap-2"
   >
-    <div className="relative w-9 h-9">
-      <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-accent blur-md opacity-50" />
-      <svg
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="relative w-9 h-9"
-        aria-label="Magdy Mohammed"
-      >
-        <defs>
-          <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="hsl(var(--primary))" />
-            <stop offset="100%" stopColor="hsl(var(--accent))" />
-          </linearGradient>
-        </defs>
-        {/* Solid filled tile */}
-        <rect x="0" y="0" width="36" height="36" rx="9" fill="url(#logo-grad)" />
-        {/* Negative-space M */}
-        <path
-          d="M9 26 L9 10 L13 10 L18 18 L23 10 L27 10 L27 26 L23.5 26 L23.5 16 L18.5 23 L17.5 23 L12.5 16 L12.5 26 Z"
-          fill="hsl(var(--background))"
-        />
-      </svg>
-    </div>
-    <div className="hidden sm:flex flex-col leading-none">
-      <span className="font-display text-[14px] font-bold tracking-tight text-foreground">
-        magdy<span className="text-primary">.</span>dev
+    {/* Minimal monogram mark */}
+    <motion.div
+      variants={{
+        rest: { rotate: 0 },
+        hover: { rotate: 90 },
+      }}
+      transition={{ type: "spring", stiffness: 200, damping: 18 }}
+      className="relative w-8 h-8 flex items-center justify-center"
+    >
+      <span className="absolute inset-0 rounded-md border border-foreground/80" />
+      <span className="absolute inset-[3px] rounded-[4px] bg-foreground" />
+      <span className="relative font-display font-bold text-[15px] text-background leading-none">M</span>
+      <motion.span
+        variants={{
+          rest: { scale: 0, opacity: 0 },
+          hover: { scale: 1, opacity: 1 },
+        }}
+        transition={{ duration: 0.3 }}
+        className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-accent"
+      />
+    </motion.div>
+    <div className="hidden sm:flex items-baseline gap-1 leading-none">
+      <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">
+        magdy
       </span>
-      <span className="font-mono text-[9px] text-muted-foreground tracking-[0.2em] uppercase mt-0.5">
-        Frontend Engineer
+      <span className="font-mono text-[10px] text-muted-foreground tracking-wider">
+        ®
       </span>
     </div>
   </motion.div>
