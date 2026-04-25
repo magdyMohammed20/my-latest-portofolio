@@ -17,37 +17,35 @@ const Logo = () => (
     whileHover="hover"
     initial="rest"
     animate="rest"
-    className="relative flex items-center gap-2"
+    className="relative flex items-center gap-2.5"
   >
-    {/* Minimal monogram mark */}
+    {/* Asterisk-style minimal mark */}
     <motion.div
-      variants={{
-        rest: { rotate: 0 },
-        hover: { rotate: 90 },
-      }}
-      transition={{ type: "spring", stiffness: 200, damping: 18 }}
-      className="relative w-8 h-8 flex items-center justify-center"
+      variants={{ rest: { rotate: 0 }, hover: { rotate: 180 } }}
+      transition={{ type: "spring", stiffness: 120, damping: 16 }}
+      className="relative w-7 h-7 flex items-center justify-center"
     >
-      <span className="absolute inset-0 rounded-md border border-foreground/80" />
-      <span className="absolute inset-[3px] rounded-[4px] bg-foreground" />
-      <span className="relative font-display font-bold text-[15px] text-background leading-none">M</span>
-      <motion.span
-        variants={{
-          rest: { scale: 0, opacity: 0 },
-          hover: { scale: 1, opacity: 1 },
-        }}
-        transition={{ duration: 0.3 }}
-        className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-accent"
-      />
+      <svg viewBox="0 0 24 24" className="w-7 h-7" aria-label="Magdy">
+        {/* Six-petal asterisk */}
+        {[0, 60, 120].map((a) => (
+          <rect
+            key={a}
+            x="11"
+            y="3"
+            width="2"
+            height="18"
+            rx="1"
+            fill="hsl(var(--foreground))"
+            transform={`rotate(${a} 12 12)`}
+          />
+        ))}
+        <circle cx="12" cy="12" r="2.5" fill="hsl(var(--background))" />
+        <circle cx="12" cy="12" r="1.2" fill="hsl(var(--primary))" />
+      </svg>
     </motion.div>
-    <div className="hidden sm:flex items-baseline gap-1 leading-none">
-      <span className="font-display text-[15px] font-semibold tracking-tight text-foreground">
-        magdy
-      </span>
-      <span className="font-mono text-[10px] text-muted-foreground tracking-wider">
-        ®
-      </span>
-    </div>
+    <span className="hidden sm:inline font-serif italic text-[18px] leading-none text-foreground">
+      magdy
+    </span>
   </motion.div>
 );
 
