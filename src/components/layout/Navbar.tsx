@@ -19,33 +19,39 @@ const Logo = () => (
     animate="rest"
     className="relative flex items-center gap-2.5"
   >
-    {/* Asterisk-style minimal mark */}
+    {/* Squircle monogram badge */}
     <motion.div
-      variants={{ rest: { rotate: 0 }, hover: { rotate: 180 } }}
-      transition={{ type: "spring", stiffness: 120, damping: 16 }}
-      className="relative w-7 h-7 flex items-center justify-center"
+      variants={{ rest: { scale: 1 }, hover: { scale: 1.06 } }}
+      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+      className="relative w-8 h-8 flex items-center justify-center rounded-[10px] bg-foreground text-background overflow-hidden"
     >
-      <svg viewBox="0 0 24 24" className="w-7 h-7" aria-label="Magdy">
-        {/* Six-petal asterisk */}
-        {[0, 60, 120].map((a) => (
-          <rect
-            key={a}
-            x="11"
-            y="3"
-            width="2"
-            height="18"
-            rx="1"
-            fill="hsl(var(--foreground))"
-            transform={`rotate(${a} 12 12)`}
-          />
-        ))}
-        <circle cx="12" cy="12" r="2.5" fill="hsl(var(--background))" />
-        <circle cx="12" cy="12" r="1.2" fill="hsl(var(--primary))" />
+      <svg viewBox="0 0 32 32" className="w-8 h-8 absolute inset-0" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="hsl(var(--primary))" />
+            <stop offset="100%" stopColor="hsl(var(--accent))" />
+          </linearGradient>
+        </defs>
+        <motion.circle
+          cx="26" cy="6" r="14"
+          fill="url(#logo-grad)"
+          variants={{ rest: { opacity: 0.55 }, hover: { opacity: 0.95 } }}
+          transition={{ duration: 0.4 }}
+        />
       </svg>
+      <span className="relative font-display font-semibold text-[15px] leading-none tracking-tight">
+        m
+      </span>
+      <span className="relative -mt-2 ml-[1px] w-[3px] h-[3px] rounded-full bg-background/90" />
     </motion.div>
-    <span className="hidden sm:inline font-serif italic text-[18px] leading-none text-foreground">
-      magdy
-    </span>
+    <div className="hidden sm:flex flex-col leading-none">
+      <span className="font-display font-semibold text-[14px] tracking-tight text-foreground">
+        magdy<span className="text-primary">.</span>
+      </span>
+      <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-muted-foreground mt-0.5">
+        dev / folio
+      </span>
+    </div>
   </motion.div>
 );
 
